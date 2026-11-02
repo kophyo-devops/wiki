@@ -1,0 +1,21 @@
+name: coobs-etcd-01
+
+data-dir: /var/lib/etcd
+
+listen-client-urls: http://127.0.0.1:2379,http://10.2.12.11:2379
+advertise-client-urls: http://10.2.12.11:2379
+
+listen-peer-urls: http://10.2.12.11:2380
+initial-advertise-peer-urls: http://10.2.12.11:2380
+
+initial-cluster: "coobs-etcd-01=http://10.2.12.11:2380,coobs-etcd-02=http://10.2.12.12:2380,coobs-etcd-03=http://10.2.12.13:2380"
+
+initial-cluster-state: new
+initial-cluster-token: coobs-postgresql-etcd-cluster
+
+strict-reconfig-check: true
+
+logger: zap
+log-level: info
+log-outputs:
+  - stderr
