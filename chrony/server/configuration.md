@@ -111,7 +111,7 @@ Leap status     : Normal</br>
 
 ဖြစ်သင့်ပါတယ်။
 
-Firewall မှာ NTP Port ကို ဖွင့်ထားပေးရပါမယ်။
+## Firewall မှာ NTP Port ကို ဖွင့်ထားပေးရပါမယ်။
 
 NTP က -
 >UDP 123
