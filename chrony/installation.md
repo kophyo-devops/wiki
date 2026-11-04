@@ -36,3 +36,20 @@ sudo systemctl enable --now chrony
 ```
 
 ## 2. NTP Server Timezone သတ်မှတ်ခြင်း
+
+Myanmar timezone သုံးမယ်ဆိုရင်-
+
+```command
+sudo timedatectl set-timezone Asia/Yangon
+```
+Myanmar timezone ဟုတ်/မဟုတ် စစ်ဆေးပါ - 
+
+```command
+timedatectl
+```
+
+Example:
+>Time zone: Asia/Yangon (+0630)
+System clock synchronized: yes
+NTP service: active
+>
