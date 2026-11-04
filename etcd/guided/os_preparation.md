@@ -46,3 +46,6 @@ or
 ```command
 sudo hostnamectl set-hostname coobs-etcd-03
 ```
+
+etcd က distributed consensus system ဖြစ်တဲ့အတွက် node သုံးလုံးလုံး clock sync မှန်ဖို့ လိုပါမယ်။ မိမိတို့ infra တွင် NTP Server ရှိပါက ချိတ်ဆက်အသုံးပြုပါ။ အကယ်၍ မရှိပါက [ NTP (Network Time Protocol)](../../chrony/Readme.md) တွင် ကြည့်ရှုနိုင်ပါသည်။
+
