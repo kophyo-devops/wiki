@@ -200,21 +200,20 @@ timedatectl
 
 Final healthy state ကတော့ အကြမ်းဖျင်း -
 
-```command
-chronyc sources -v
-------------------
-^* 10.2.12.11
-^+ 10.2.12.12
+> chronyc sources -v </br>
+------------------</br>
+^* 10.2.12.11</br>
+^+ 10.2.12.12</br>
 
-chronyc tracking
-----------------
-Leap status : Normal
+chronyc tracking</br>
+----------------</br>
+Leap status : Normal</br>
 
-timedatectl
--------------
-Time zone: Asia/Yangon
-System clock synchronized: yes
-NTP service: active
-```
+timedatectl</br>
+-------------</br>
+Time zone: Asia/Yangon</br>
+System clock synchronized: yes</br>
+NTP service: active</br>
+>
 
 ဒီ state ရပြီဆိုရင် Chrony NTP Server → Client synchronization က မှန်ကန်စွာ အလုပ်လုပ်နေပြီ လို့ယူဆလို့ရပါတယ်။
