@@ -49,7 +49,7 @@ timedatectl
 ```
 
 Example:
->Time zone: Asia/Yangon (+0630)
-System clock synchronized: yes
-NTP service: active
+> Time zone: Asia/Yangon (+0630)
+> System clock synchronized: yes
+> NTP service: active
 >
