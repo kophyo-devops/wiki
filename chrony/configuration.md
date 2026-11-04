@@ -103,3 +103,29 @@ System time     : 0.000123 seconds fast of NTP time</br>
 Last offset     : ...</br>
 Leap status     : Normal</br>
 >
+
+အရေးကြီးဆုံးက - 
+
+> Leap status : Normal
+>
+
+ဖြစ်သင့်ပါတယ်။
+
+Firewall မှာ NTP Port ကို ဖွင့်ထားပေးရပါမယ်။
+
+NTP က -
+>UDP 123
+>
+ကို သုံးပါတယ်။
+
+ubuntu မှာ မှာ ntp အတွက် UDP port 123 ကို ဖွင့်ပေးရန် - 
+
+```command
+sudo ufw allow from 10.2.12.0/27 to any port 123 proto udp
+```
+
+Server က port 123 listen လုပ် / မလုပ် စစ်ရန်။
+
+```command
+sudo ss -ulpn | grep :123
+```
