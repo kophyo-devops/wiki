@@ -10,9 +10,9 @@
 
 ```mermaid
 graph TD
-    A[NTP Server: 10.2.12.11] -->|10.2.12.8| B[NTP Client]
-    A -->|10.2.12.9| C[NTP Client]
-    A -->|10.2.12.10| D[NTP Client]
+    Server["NTP Server (10.2.12.11)"] --> Client1["Client (10.2.12.8)"]
+    Server --> Client2["Client (10.2.12.9)"]
+    Server --> Client3["Client (10.2.12.10)"]
 ```
 
 ## Chrony NTP Server Installation
