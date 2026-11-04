@@ -64,3 +64,42 @@ rtcsync
 ```
 
 ဒါပေမယ့် Internet ရှိရင် pool upstream သုံးတာပိုကောင်းပါတယ်။
+
+## Chrony Server Restart
+
+Config ပြီးရင် -
+
+```command
+sudo systemctl restart chrony
+sudo systemctl enable chrony
+sudo systemctl status chrony
+```
+## Server ဘက် NTP Source စစ်ခြင်း
+
+```command
+chronyc sources -v
+```
+
+Example:
+
+>MS Name/IP address         Stratum Poll Reach LastRx Last sample </br>
+===============================================================================</br>
+^* ntp-server.example.com        2   6   377    23   -123us[ -145us] +/- 12ms</br>
+>
+
+^* ဆိုတာ လက်ရှိ synchronize လုပ်နေတဲ့ source ဖြစ်ပါတယ်။
+
+နောက် တစ်ခု -
+
+```command
+chronyc tracking
+```
+
+Example: 
+>Reference ID    : 12345678</br>
+Stratum         : 3</br>
+Ref time (UTC)  : ...</br>
+System time     : 0.000123 seconds fast of NTP time</br>
+Last offset     : ...</br>
+Leap status     : Normal</br>
+>
