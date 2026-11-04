@@ -1,13 +1,5 @@
 # NTP Topology
 
->Chrony NTP Server
-10.2.12.11
->>Clients
-10.2.12.8
-10.2.12.9
-10.2.12.10
->
-
 ```mermaid
 graph TD
     Server["NTP Server (10.2.12.11)"] --> Client1["Client (10.2.12.8)"]
