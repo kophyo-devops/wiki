@@ -25,4 +25,4 @@ TCP 2380 = etcd peer-to-peer Raft
 
 ဖြစ်ပါတယ်။ Official static-cluster configuration မှာလည်း member ၃ လုံးကို initial-cluster နဲ့ predefine လုပ်ပြီး 2380 ကို peer communication အတွက်၊ 2379 ကို client API အတွက်သုံးပါတယ်။
 
-[OS Preparation ပြုလုပ်ရန် နှိပ်ပါ။](./os_preparation.md)
+[Next Step -> OS Preparation](./os_preparation.md)

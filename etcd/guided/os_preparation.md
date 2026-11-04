@@ -1,3 +1,5 @@
+[<- Back Design Plan](./design_plan.md)
+
 ETCD01:
 ```command
 hostname
