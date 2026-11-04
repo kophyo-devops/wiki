@@ -17,3 +17,69 @@ dpkg --print-architecture
 
 ဖြစ်ပါတယ်။
 
+Required packages:
+
+```bash
+sudo apt update
+sudo apt install -y curl tar
+```
+
+Version variable:
+```bash
+ETCD_VER=v3.7.3
+```
+
+Download:
+```bash
+cd /tmp
+```
+
+```bash
+curl -L \
+"https://github.com/etcd-io/etcd/releases/download/${ETCD_VER}/etcd-${ETCD_VER}-linux-amd64.tar.gz" \
+-o "etcd-${ETCD_VER}-linux-amd64.tar.gz"
+```
+
+Official v3.7.3 release က ဒီ Linux pre-built archive ကို တိုက်ရိုက်ပေးထားပါတယ်။
+
+Extract:
+
+```bash
+tar -xzf etcd-${ETCD_VER}-linux-amd64.tar.gz
+```
+
+Directory:
+```bash
+ls -l etcd-${ETCD_VER}-linux-amd64/
+```
+
+Folder အထဲမှာ -
+> etcd
+etcdctl
+etcdutl
+> 
+
+တွေရှိရပါမယ်။
+
+Install:
+
+```bash
+sudo install -m 0755 \
+  etcd-${ETCD_VER}-linux-amd64/etcd \
+  /usr/local/bin/etcd
+```
+
+```bash
+sudo install -m 0755 \
+  etcd-${ETCD_VER}-linux-amd64/etcdctl \
+  /usr/local/bin/etcdctl
+```
+
+```bash
+sudo install -m 0755 \
+  etcd-${ETCD_VER}-linux-amd64/etcdutl \
+  /usr/local/bin/etcdutl
+```
+
+Official docs က pre-built binaries ကို extract ပြီး PATH ထဲက /usr/local/bin လို location မှာထားတဲ့နည်းကို အကြံပြုထားပါတယ်။
+
