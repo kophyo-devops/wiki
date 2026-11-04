@@ -55,8 +55,8 @@ ls -l etcd-${ETCD_VER}-linux-amd64/
 
 Folder အထဲမှာ -
 > etcd
-etcdctl
-etcdutl
+> etcdctl
+> etcdutl
 > 
 
 တွေရှိရပါမယ်။
