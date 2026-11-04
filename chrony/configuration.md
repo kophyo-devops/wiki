@@ -15,8 +15,11 @@ Ubuntu မှာ default upstream server တွေရှိနိုင်ပါ
 ဥပမာ - 
 
 > pool ntp.ubuntu.com iburst maxsources 4
+
 > pool 0.ubuntu.pool.ntp.org iburst maxsources 1
+
 > pool 1.ubuntu.pool.ntp.org iburst maxsources 1
+
 >
 
 ဒါတွေကိုသုံးလို့ရပါတယ်။
