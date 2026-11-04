@@ -7,6 +7,9 @@ Network Time Protocol ကို Infra ရဲ့ Requirement အရ အမျိ�
 3. [NTP Client Installation](./client/installation.md)
 4. [NTP Client Configuration](./client/configuration.md)
 
+
+NTP နမူနာ Design ဖြစ်ပါတယ် - 
+
 ```mermaid
 graph TD
     EXT[("External NTP Pool\n(time.google.com)")]
