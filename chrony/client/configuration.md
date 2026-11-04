@@ -204,11 +204,9 @@ Final healthy state ကတော့ အကြမ်းဖျင်း -
 ------------------</br>
 ^* 10.2.12.11</br>
 ^+ 10.2.12.12</br>
-
 chronyc tracking</br>
 ----------------</br>
 Leap status : Normal</br>
-
 timedatectl</br>
 -------------</br>
 Time zone: Asia/Yangon</br>
