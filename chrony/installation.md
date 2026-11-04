@@ -54,4 +54,5 @@ Example:
 > System clock synchronized: yes
 
 > NTP service: active
+
 >
