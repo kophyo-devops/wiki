@@ -1,3 +1,5 @@
+[ <- Back to NTP Menu](../Readme.md)
+
 # Chrony Client Installation
 
 Client VM တစ်ခုချင်းမှာ - 
@@ -26,3 +28,4 @@ sudo timedatectl set-timezone Asia/Yangon
 timedatectl
 ```
 
+[ NTP Client Configuration ](configuration.md)

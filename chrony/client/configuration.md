@@ -1,3 +1,5 @@
+[ <- Back to NTP Menu](../Readme.md)
+
 # Chrony Client Configuration
 
 Example NTP Server IP -

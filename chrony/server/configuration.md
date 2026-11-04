@@ -1,3 +1,5 @@
+[ <- Back to Menu](../Readme.md)
+
 # Chrony Server Configuration
 
 Configuration မပြုလုပ်ခင် အရင်ဆုံး မူလ origin file အား backup ပြုလုပ်ပေးပါ။
@@ -129,3 +131,5 @@ Server က port 123 listen လုပ် / မလုပ် စစ်ရန်။
 ```command
 sudo ss -ulpn | grep :123
 ```
+
+[ NTP Client Installation ](../client/installation.md)
