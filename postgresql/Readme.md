@@ -46,5 +46,7 @@ sudo hostnamectl set-hostname coobs-db-03
 
 ## NTP / Time synchronization verify
 
-NTP ကတော့ [chrony](../chrony/Readme.md) မှာ တစ်ချက် ကြည့်ပေးပါ။ 
+Database replication ဆိုတာ data တွေကို အချိန်နှင့် တပြေးညီ replica server တွေထံ data တွေ backup သိမ်းတဲ့ process ကို လုပ်တာ ဖြစ်တဲ့ အတွက် vm တစ်လုံးနှင့် တစ်လုံးရဲ့ အချိန်တွေဟာ တူညီနေဖို့ လိုပါမယ် အဲ့အတွက် ntp server ကို infra တိုင်းမှာ သုံးကြပါတယ်။ ကျွန်တော်တို့ရဲ့  Infra မှာ တော့ Ubuntu server ပေါ်မှာ chrony ဆိုတဲ့ package ကို သုံးပြီး NTP service ကို run သွားမှာ ဖြစ်ပါတယ်။ NTP server, client တွေရဲ့ installation , configuration ပြုလုပ်ပုံကိုတော့ ဒီမှာတော့ အသေးစိတ်မပြောတော့ပါဘူး။ [chrony](../chrony/Readme.md) မှာ တစ်ချက် ကြည့်ပေးပါ။
+
+
 
