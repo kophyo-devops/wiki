@@ -5,6 +5,6 @@
 Hostname verify
 
 ```bash
-Hostname verify
+hostname verify
 ```
 
