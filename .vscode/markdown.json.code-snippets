@@ -1,0 +1,12 @@
+{
+    "Markdown Bash Block": {
+        "scope": "markdown",
+        "prefix": "bash",
+        "body": [
+            "```bash",
+            "$1",
+            "```"
+        ],
+        "description": "Insert bash code block"
+    }
+}
