@@ -5,7 +5,7 @@
   - [2. NTP / Time synchronization verify](#2-ntp--time-synchronization-verify)
   - [3. Host resolution](#3-host-resolution)
   - [4. PostgreSQL PGDG Repository](#4-postgresql-pgdg-repository)
-  - [Disable Default PostgreSQL Cluster](#disable-default-postgresql-cluster)
+  - [5. Disable Default PostgreSQL Cluster](#5-disable-default-postgresql-cluster)
 
 ## 1. Hostname verify
 အောက်က command တွေကို DB01, DB02, DB03 သုံးလုံးလုံး မှာလုပ်ပါမယ် -
@@ -166,7 +166,7 @@ Now -
 > `NO_PUBKEY`</br>
 >
 
-## Disable Default PostgreSQL Cluster
+## 5. Disable Default PostgreSQL Cluster
 
 ဒီအပိုင်းက အရမ်းအရေးကြီးပါတယ်။
 
