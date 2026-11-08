@@ -1,12 +1,12 @@
 # PostgreSQL 17 + Patroni 3-Node Installation & Configuration
 
 - [PostgreSQL 17 + Patroni 3-Node Installation \& Configuration](#postgresql-17--patroni-3-node-installation--configuration)
-  - [1.Hostname verify](#1hostname-verify)
+  - [1. Hostname verify](#1-hostname-verify)
   - [2. NTP / Time synchronization verify](#2-ntp--time-synchronization-verify)
   - [3. Host resolution](#3-host-resolution)
   - [4. PostgreSQL PGDG Repository](#4-postgresql-pgdg-repository)
 
-## 1.Hostname verify
+## 1. Hostname verify
 အောက်က command တွေကို DB01, DB02, DB03 သုံးလုံးလုံး မှာလုပ်ပါမယ် -
 
 Hostname verify
