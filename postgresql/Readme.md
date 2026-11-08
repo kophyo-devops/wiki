@@ -1389,3 +1389,10 @@ curl http://10.2.12.10:8008/patroni
 
 အားလုံးမှန်ကန်ပါက PostgreSQL 17 + Patroni + etcd 3-node High Availability cluster installation ပြီးဆုံးပါပြီ။
 
+---
+*Best regards,*
+
+> **Phyo Maung Maung**  
+> *Sr. Solution Architect*  
+> [East Wind Myanmar Co., Ltd.](https://eastwindmyanmar.com.mm)  
+> `11/9/2026`
