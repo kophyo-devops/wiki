@@ -5,6 +5,7 @@
   - [2. NTP / Time synchronization verify](#2-ntp--time-synchronization-verify)
   - [3. Host resolution](#3-host-resolution)
   - [4. PostgreSQL PGDG Repository](#4-postgresql-pgdg-repository)
+  - [Disable Default PostgreSQL Cluster](#disable-default-postgresql-cluster)
 
 ## 1. Hostname verify
 အောက်က command တွေကို DB01, DB02, DB03 သုံးလုံးလုံး မှာလုပ်ပါမယ် -
@@ -101,4 +102,77 @@ DB node သုံးလုံးမှာ run ပါ။
 sudo rm -f /etc/apt/sources.list.d/pgdg.list
 sudo rm -f /etc/apt/sources.list.d/pgdg.sources
 ```
+လိုအပ်တာ install -
+
+```bash
+sudo apt update
+sudo apt install -y curl ca-certificates postgresql-common
+```
+
+
+PGDG key directory
+```bash
+sudo install -d /usr/share/postgresql-common/pgdg
+```
+
+Key download -
+```bash
+sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+  --fail \
+  https://www.postgresql.org/media/keys/ACCC4CF8.asc
+```
+
+Key verify -
+```bash
+gpg --show-key /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+```
+
+Fingerprint အဆုံးပိုင်းမှာ -
+
+**[EXPECTED]**
+> `7FCC7D46ACCC4CF8`</br>
+>
+
+ပါရပါမယ်။
+
+PostgreSQL official documentation ကလည်း ဒီ key + .sources method ကိုအသုံးပြုထားပါတယ်။ [PostgreSQL +1](https://www.postgresql.org/download/linux/ubuntu/?utm_source=chatgpt.com)
+
+Repository -
+```bash
+sudo tee /etc/apt/sources.list.d/pgdg.sources > /dev/null <<'EOF'
+Types: deb
+URIs: https://apt.postgresql.org/pub/repos/apt
+Suites: resolute-pgdg
+Architectures: amd64
+Components: main
+Signed-By: /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+EOF
+```
+
+Check -
+
+```bash
+cat /etc/apt/sources.list.d/pgdg.sources
+```
+
+Finished - 
+```bash
+sudo apt update
+```
+
+Now -
+
+**[EXPECTED]**
+> `NO_PUBKEY`</br>
+>
+
+## Disable Default PostgreSQL Cluster
+
+ဒီအပိုင်းက အရမ်းအရေးကြီးပါတယ်။
+
+Ubuntu/Debian PostgreSQL package က install လုပ်တဲ့အခါ 17/main ဆိုတဲ့ standalone PostgreSQL cluster အလိုအလျောက်ဖန်တီးနိုင်ပါတယ်။
+
+Patroni သုံးမှာဆိုတော့ အဲဒါကို မလိုပါဘူး။
+
+Patroni ကိုပဲ cluster bootstrap လုပ်ပါမယ်။
 
