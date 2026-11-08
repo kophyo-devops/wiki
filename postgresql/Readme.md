@@ -1,12 +1,12 @@
 # PostgreSQL 17 + Patroni 3-Node Installation & Configuration
 
 - [PostgreSQL 17 + Patroni 3-Node Installation \& Configuration](#postgresql-17--patroni-3-node-installation--configuration)
-  - [Hostname verify](#hostname-verify)
-  - [NTP / Time synchronization verify](#ntp--time-synchronization-verify)
-  - [Host resolution](#host-resolution)
-  - [PostgreSQL PGDG Repository](#postgresql-pgdg-repository)
+  - [1.Hostname verify](#1hostname-verify)
+  - [2. NTP / Time synchronization verify](#2-ntp--time-synchronization-verify)
+  - [3. Host resolution](#3-host-resolution)
+  - [4. PostgreSQL PGDG Repository](#4-postgresql-pgdg-repository)
 
-## Hostname verify
+## 1.Hostname verify
 အောက်က command တွေကို DB01, DB02, DB03 သုံးလုံးလုံး မှာလုပ်ပါမယ် -
 
 Hostname verify
@@ -51,11 +51,11 @@ sudo hostnamectl set-hostname coobs-db-03
 ```
 အဲ့လို ပြင်ပါ။
 
-## NTP / Time synchronization verify
+## 2. NTP / Time synchronization verify
 
 Database replication ဆိုတာ data တွေကို အချိန်နှင့် တပြေးညီ replica server တွေထံ data တွေ backup သိမ်းတဲ့ process ကို လုပ်တာ ဖြစ်တဲ့ အတွက် vm တစ်လုံးနှင့် တစ်လုံးရဲ့ အချိန်တွေဟာ တူညီနေဖို့ လိုပါမယ် အဲ့အတွက် ntp server ကို infra တိုင်းမှာ သုံးကြပါတယ်။ ကျွန်တော်တို့ရဲ့  Infra မှာ တော့ Ubuntu server ပေါ်မှာ chrony ဆိုတဲ့ package ကို သုံးပြီး NTP service ကို run သွားမှာ ဖြစ်ပါတယ်။ NTP server, client တွေရဲ့ installation , configuration ပြုလုပ်ပုံကိုတော့ ဒီမှာတော့ အသေးစိတ်မပြောတော့ပါဘူး။ [chrony](../chrony/Readme.md) မှာ တစ်ချက် ကြည့်ပေးပါ။
 
-## Host resolution
+## 3. Host resolution
 
 Internal DNS မှာ record တွေရှိရင် /etc/hosts မလိုပါဘူး။
 
@@ -92,7 +92,7 @@ getent hosts coobs-etcd-02
 getent hosts coobs-etcd-03
 ```
 
-## PostgreSQL PGDG Repository
+## 4. PostgreSQL PGDG Repository
 
 DB node သုံးလုံးမှာ run ပါ။
 
