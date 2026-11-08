@@ -1,5 +1,10 @@
-## DB node ၃ လုံး Common Preparation
+# PostgreSQL 17 + Patroni 3-Node Installation & Configuration
 
+- [PostgreSQL 17 + Patroni 3-Node Installation \& Configuration](#postgresql-17--patroni-3-node-installation--configuration)
+  - [Hostname verify](#hostname-verify)
+  - [NTP / Time synchronization verify](#ntp--time-synchronization-verify)
+
+## Hostname verify
 အောက်က command တွေကို DB01, DB02, DB03 သုံးလုံးလုံး မှာလုပ်ပါမယ် -
 
 Hostname verify
