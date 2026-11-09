@@ -53,3 +53,14 @@ flush_lsn        | 0/50003D8
 replay_lsn       | 0/50003D8
 replay_lag       | 0 bytes
 ```
+
+Replica roles ကိုလည်းစစ်ဆေးရန် - 
+
+```bash
+sudo -u postgres psql -c "SELECT pg_is_in_recovery();"
+```
+
+`t` `f`
+
+` f = Primary `, ` t = Replica ` ပါ။
+
