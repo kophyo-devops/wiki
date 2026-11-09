@@ -43,3 +43,26 @@ state            | streaming
 sync_state       | async
 replay_lag       | 0 bytes
 ```
+
+**[EXPECTED]**
+> -[ RECORD 1 ]----+------------
+application_name | coobs-db-02
+client_addr      | 10.2.12.9
+state            | streaming
+sync_state       | async
+sent_lsn         | 0/50003D8
+write_lsn        | 0/50003D8
+flush_lsn        | 0/50003D8
+replay_lsn       | 0/50003D8
+replay_lag       | 0 bytes
+-[ RECORD 2 ]----+------------
+application_name | coobs-db-03
+client_addr      | 10.2.12.10
+state            | streaming
+sync_state       | async
+sent_lsn         | 0/50003D8
+write_lsn        | 0/50003D8
+flush_lsn        | 0/50003D8
+replay_lsn       | 0/50003D8
+replay_lag       | 0 bytes
+>
