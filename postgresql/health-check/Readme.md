@@ -60,10 +60,12 @@ Replica roles ကိုလည်းစစ်ဆေးရန် -
 sudo -u postgres psql -c "SELECT pg_is_in_recovery();"
 ```
 
+Output -
 ```Plain text
 `t`
 ```
 
+Output -
 ```Plain text
 `f`
 ```
