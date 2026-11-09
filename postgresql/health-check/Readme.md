@@ -74,3 +74,40 @@ f
 
 ` f = Primary `, ` t = Replica ` ပါ။
 
+## data replicate ဖြစ်မဖြစ် test လုပ်ချင်ရင်
+
+Leader မှာ -
+
+```bash
+sudo -u postgres psql
+```
+
+ပြီးရင် -
+
+```bash
+CREATE DATABASE replication_test;
+```
+
+\q နဲ့ ထွက်မယ် -
+
+```SQL
+\q
+```
+
+DB02 Replica node မှာ -
+
+```bash
+sudo -u postgres psql -lqt | grep replication_test
+```
+
+DB03 Replica node မှာလည်း -
+
+```bash
+sudo -u postgres psql -lqt | grep replication_test
+```
+
+နှစ်လုံးလုံးမှာ replication_test ပေါ်ရင် database creation ကိုပါ replicate လုပ်ထားပါတယ်။
+
+စမ်းထားတဲ့ test DB ကို ဖျက်ချင်ရင် Leader (Primary) node ပေါ်မှာပဲ ဖျက်ပါ။ Replica node တွေမှာ auto ပျက်ပါတယ်။
+
+
