@@ -110,4 +110,6 @@ sudo -u postgres psql -lqt | grep replication_test
 
 စမ်းထားတဲ့ test DB ကို ဖျက်ချင်ရင် Leader (Primary) node ပေါ်မှာပဲ ဖျက်ပါ။ Replica node တွေမှာ auto ပျက်ပါတယ်။
 
-
+```bash
+sudo -u postgres psql -c "DROP DATABASE replication_test;"
+```
