@@ -62,12 +62,12 @@ sudo -u postgres psql -c "SELECT pg_is_in_recovery();"
 
 Output -
 ```Plain text
-`t`
+t
 ```
 
 Output -
 ```Plain text
-`f`
+f
 ```
 
 `t` `f`
