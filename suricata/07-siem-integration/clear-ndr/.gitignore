@@ -1,0 +1,11 @@
+**/profile.env
+**/config/
+**/evidence/
+**/backup/
+**/pcap/
+**/opensearch-data/
+*.pcap
+*.pcapng
+*.key
+*.pem
+*.p12
