@@ -1,0 +1,17 @@
+services:
+  prometheus:
+    image: prom/prometheus:${PROMETHEUS_VERSION:?set verified tag}
+    restart: unless-stopped
+    ports: ['127.0.0.1:9090:9090']
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command: ['--config.file=/etc/prometheus/prometheus.yml','--storage.tsdb.path=/prometheus','--storage.tsdb.retention.time=30d']
+  grafana:
+    image: grafana/grafana:${GRAFANA_VERSION:?set verified tag}
+    restart: unless-stopped
+    ports: ['127.0.0.1:3000:3000']
+    volumes: ['grafana_data:/var/lib/grafana']
+volumes:
+  prometheus_data:
+  grafana_data:

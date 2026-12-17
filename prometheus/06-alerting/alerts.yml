@@ -1,0 +1,30 @@
+groups:
+  - name: infrastructure
+    rules:
+      - alert: InstanceDown
+        expr: up{job="linux"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Scrape failed for {{ $labels.instance }}"
+      - alert: HighCPU
+        expr: 100*(1-avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[5m]))) > 90
+        for: 5m
+        labels:
+          severity: warning
+      - alert: RootDiskFull
+        expr: 100*(1-node_filesystem_avail_bytes{mountpoint="/"}/node_filesystem_size_bytes{mountpoint="/"}) > 85
+        for: 10m
+        labels:
+          severity: warning
+      - alert: WebsiteDown
+        expr: probe_success{job="website"} == 0
+        for: 2m
+        labels:
+          severity: critical
+      - alert: TLSExpiring
+        expr: (probe_ssl_earliest_cert_expiry-time())/86400 < 30
+        for: 10m
+        labels:
+          severity: warning

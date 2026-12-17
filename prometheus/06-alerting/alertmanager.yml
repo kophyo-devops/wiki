@@ -1,0 +1,14 @@
+route:
+  receiver: telegram
+  group_by: [alertname, instance]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+receivers:
+  - name: telegram
+    telegram_configs:
+      - bot_token_file: /etc/alertmanager/secrets/telegram-token
+        chat_id: -1001234567890 # replace with authorized chat
+        send_resolved: true
+        parse_mode: ''
+        message: '{{ .Status }}: {{ .CommonLabels.alertname }} {{ .CommonLabels.instance }}'

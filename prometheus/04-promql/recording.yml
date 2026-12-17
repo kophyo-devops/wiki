@@ -1,0 +1,5 @@
+groups:
+  - name: linux-recording
+    rules:
+      - record: instance:node_cpu_usage:ratio5m
+        expr: 1 - avg by(job,instance)(rate(node_cpu_seconds_total{mode="idle"}[5m]))

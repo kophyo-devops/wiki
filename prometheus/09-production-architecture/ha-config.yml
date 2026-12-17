@@ -1,0 +1,19 @@
+# Merge into existing config. Replica B uses replica: prometheus-b.
+global:
+  external_labels:
+    cluster: lab
+    replica: prometheus-a
+alerting:
+  alert_relabel_configs:
+    - action: labeldrop
+      regex: replica
+  alertmanagers:
+    - static_configs:
+        - targets: ['192.0.2.51:9093','192.0.2.52:9093']
+# Enable only after a compatible backend is provisioned:
+# remote_write:
+#   - url: https://metrics.example.invalid/api/v1/write
+#     authorization:
+#       credentials_file: /etc/prometheus/secrets/remote-write-token
+#     tls_config:
+#       ca_file: /etc/prometheus/certs/root-ca.crt

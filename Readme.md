@@ -34,3 +34,7 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 - [Ubuntu 26.04.1 LTS](./node.js/linux/26.04.1%20Lts/README.md)
 - [Oracle Linux 9.3](./node.js/linux/Oracle%20Linux%209.3/README.md)
 - [Windows](./node.js/windows/README.md)
+
+## Prometheus
+
+- [Prometheus learning and operations handbook — Phase 01–09](./prometheus/README.md)
