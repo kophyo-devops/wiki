@@ -50,6 +50,8 @@ Production တင်မယ့် config အပြည့်အစုံနဲ့ 
 
 ## Lab, UAT & Production Gates
 
+Docker deployment အတွက် [Lab / UAT / Production Docker Compose runbook](../02-installation/docker/README.md) နှင့် [Production docker-compose.yml](../02-installation/docker/production/docker-compose.yml) ကို အသုံးပြုပါ။ Image digest promotion၊ ruleset validation၊ rollback နှင့် log retention အဆင့်တွေကို သီးသန့် ထည့်ထားပါတယ်။
+
 | Environment | Goal | Exit criteria |
 |---|---|---|
 | Lab | Install၊ capture၊ alert၊ block စမ်းရန် | Config test၊ positive/negative test pass |
