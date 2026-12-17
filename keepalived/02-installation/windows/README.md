@@ -1,6 +1,6 @@
 # Windows 10 / 11 — Keepalived Lab Client
 
-[မာတိကာ](../README.md#toc)
+[မာတိကာ](../../README.md#toc) · [OS Installation](../README.md)
 
 Keepalived သည် Windows native service မဟုတ်ပါ။ Windows workstation မှာ Hyper-V (supported edition/hardware လိုအပ်)၊ VMware သို့မဟုတ် အခြား hypervisor ဖြင့် Linux VM နှစ်စက်သုံးပါ။ VM NIC တွေကို approved isolated virtual network မှာချိတ်ပြီး Ubuntu guide အတိုင်း Keepalived တင်ပါ။ WSL2 default NAT networking ကို production VRRP topology အဖြစ် မယူဆပါနှင့်။
 

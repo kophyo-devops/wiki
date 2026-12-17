@@ -13,7 +13,7 @@ Keepalived က Linux မှာ VRRP သုံးပြီး Virtual IP (VIP) �
 ## မာတိကာ (Table of Contents)
 
 - [01 — Fundamentals & architecture](./01-fundamentals/README.md)
-- [02 — Installation by OS](#platforms)
+- [02 — Installation by OS](./02-installation/README.md)
 - [03 — Configuration & health check](./03-configuration/README.md)
 - [04 — Lab, UAT & failover](./04-uat/README.md)
 - [05 — Production, troubleshooting & handover](./05-production/README.md)
@@ -24,12 +24,12 @@ Keepalived က Linux မှာ VRRP သုံးပြီး Virtual IP (VIP) �
 
 | Platform | Guide | အသုံးပြုနိုင်မှု |
 |---|---|---|
-| Ubuntu 24.04 LTS | [Installation](./ubuntu/24.04-lts/README.md) | Native Keepalived |
-| Ubuntu 26.04.1 LTS | [Installation](./ubuntu/26.04.1-lts/README.md) | Native Keepalived |
-| Oracle Linux 7 | [Installation](./oracle-linux/7/README.md) | Native Keepalived |
-| Oracle Linux 9.3 | [Installation](./oracle-linux/9.3/README.md) | Native Keepalived |
-| [Windows 10/11](./windows/README.md) | Linux VM နှင့် client test | Native Keepalived မရ |
-| [Windows Server](./windows-server/README.md) | Linux VM / Windows HA alternative | Native Keepalived မရ |
+| Ubuntu 24.04 LTS | [Installation](./02-installation/ubuntu/24.04-lts/README.md) | Native Keepalived |
+| Ubuntu 26.04.1 LTS | [Installation](./02-installation/ubuntu/26.04.1-lts/README.md) | Native Keepalived |
+| Oracle Linux 7 | [Installation](./02-installation/oracle-linux/7/README.md) | Native Keepalived |
+| Oracle Linux 9.3 | [Installation](./02-installation/oracle-linux/9.3/README.md) | Native Keepalived |
+| [Windows 10/11](./02-installation/windows/README.md) | Linux VM နှင့် client test | Native Keepalived မရ |
+| [Windows Server](./02-installation/windows-server/README.md) | Linux VM / Windows HA alternative | Native Keepalived မရ |
 
 Ubuntu 24.04 LTS နှင့် 26.04.1 LTS ကို package repository မရောဘဲ သက်ဆိုင်ရာ release အလိုက်တင်ပါ။ Oracle Linux 7 က Extended Support ဖြစ်ပြီး Oracle Linux 9.3 က အဟောင်း update level ဖြစ်ပါတယ်။ Legacy lab အတွက်သာ အခြေခံထားပြီး production မှာ supported/patched update level သုံးပါ။ OS version နဲ့ Keepalived package version ကို သီးခြားစစ်ပါ။
 

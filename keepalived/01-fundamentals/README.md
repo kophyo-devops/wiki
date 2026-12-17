@@ -1,6 +1,6 @@
 # Phase 01 — VRRP Fundamentals
 
-[မာတိကာ](../README.md#toc) · [Configuration →](../03-configuration/README.md)
+[မာတိကာ](../README.md#toc) · [Installation →](../02-installation/README.md)
 
 ## Architecture
 

@@ -1,6 +1,6 @@
 # Windows Server — High Availability Alternatives
 
-[မာတိကာ](../README.md#toc)
+[မာတိကာ](../../README.md#toc) · [OS Installation](../README.md)
 
 Windows Server မှာ Keepalived native installation မရှိပါ။ Linux VM များကို Hyper-V ပေါ်မှာတင်ပြီး Keepalived သုံးနိုင်သလို workload အလိုက် Microsoft Network Load Balancing (NLB) သို့ Failover Clustering ကို သုံးနိုင်ပါတယ်။ NLB သည် traffic ဖြန့်ဝေခြင်းဖြစ်ပြီး Keepalived active/backup VRRP failover နှင့် တူညီခြင်းမရှိပါ။ Failover Clustering က supported clustered role အတွက် ဖြစ်ပါတယ်။
 

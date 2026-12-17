@@ -1,6 +1,6 @@
 # Ubuntu 24.04 LTS — Keepalived Installation
 
-[Keepalived မာတိကာ](../../README.md#toc)
+[Keepalived မာတိကာ](../../../README.md#toc) · [OS Installation](../../README.md)
 
 ## 1. Prerequisites
 
@@ -40,7 +40,7 @@ UFW အသုံးပြုလျှင် sudo ufw status verbose ဖြင့
 
 ## 4. Configuration and validation
 
-[Common VRRP configuration](../../03-configuration/README.md) မှ config ကို Node အလိုက်ပြင်ပြီး installed version ၏ man keepalived.conf နှင့် keepalived --help ကို စစ်ပါ။ Config test option မပါသော legacy build တွင် isolated VM console မှ foreground run နှင့် logs သုံး၍ စစ်ပြီးမှ service start လုပ်ပါ။
+[Common VRRP configuration](../../../03-configuration/README.md) မှ config ကို Node အလိုက်ပြင်ပြီး installed version ၏ man keepalived.conf နှင့် keepalived --help ကို စစ်ပါ။ Config test option မပါသော legacy build တွင် isolated VM console မှ foreground run နှင့် logs သုံး၍ စစ်ပြီးမှ service start လုပ်ပါ။
 
 ```bash
 sudo systemctl enable --now keepalived
@@ -49,7 +49,7 @@ ip -br addr
 sudo journalctl -u keepalived -n 50 --no-pager
 ```
 
-VIP တစ်စက်တည်းမှာ ရှိရပါမယ်။ [UAT test matrix](../../04-uat/README.md) အောင်မှ production သို့ ဆက်သွားပါ။
+VIP တစ်စက်တည်းမှာ ရှိရပါမယ်။ [UAT test matrix](../../../04-uat/README.md) အောင်မှ production သို့ ဆက်သွားပါ။
 
 ## References
 

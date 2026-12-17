@@ -1,6 +1,6 @@
 # Phase 03 — Configuration & Health Check
 
-[မာတိကာ](../README.md#toc) · [UAT →](../04-uat/README.md)
+[← Installation](../02-installation/README.md) · [မာတိကာ](../README.md#toc) · [UAT →](../04-uat/README.md)
 
 ## 1. Prepare both HAProxy nodes
 
