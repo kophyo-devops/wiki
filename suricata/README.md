@@ -20,6 +20,7 @@ Suricata က OISF ရဲ့ open-source network security engine ဖြစ်ပ�
 | [05 — IDS Lab](./05-ids-lab/README.md) | ကိုယ်ပိုင် VM lab မှာ detection စမ်းသပ်ခြင်း |
 | [06 — IPS Lab](./06-ips-lab/README.md) | Inline mode၊ drop rules၊ rollback |
 | [07 — Web Dashboard & SIEM Integration](./07-siem-integration/README.md) | EVE JSON၊ log forwarding၊ dashboard |
+| [07 — Clear NDR Community](./07-siem-integration/clear-ndr/README.md) | Web UI၊ ruleset management၊ Docker Lab / UAT / Production |
 | [08 — Production](./08-production/README.md) | Network placement၊ tuning၊ availability၊ operations |
 | [Final Project](./final-project/README.md) | VM-based deployment နှင့် acceptance test |
 
