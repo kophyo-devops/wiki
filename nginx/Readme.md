@@ -1,0 +1,33 @@
+# NGINX Configuration & Operations
+
+Reusable NGINX configuration guides for web serving, reverse proxying and application load balancing.
+
+## Documentation
+
+| Area | Guide | Purpose |
+| :--- | :--- | :--- |
+| Load balancing | [Load Balancer](./Load%20Balancer/Readme.md) | Distribute traffic across upstream services |
+| Reverse proxy | [Reverse Proxy](./Reverse%20Proxy/Readme.md) | Route client requests to backend applications |
+| Web serving | [Web Server](./Web%20Server/Readme.md) | Serve web content and configure virtual hosts |
+
+## Intended audience
+
+Infrastructure engineers, DevOps engineers and application developers configuring NGINX in development or controlled enterprise environments.
+
+## Operational workflow
+
+1. Adapt server names, upstreams, ports and certificate paths to your environment.
+2. Back up existing configuration and review proposed changes.
+3. Validate syntax with `sudo nginx -t`.
+4. After approval, reload a systemd-managed installation with `sudo systemctl reload nginx`.
+5. Verify HTTP responses, TLS, upstream reachability and error logs. If validation fails, restore and validate the previous configuration before reloading.
+
+## Security and reliability
+
+Use trusted certificates, restrict upstream access, review forwarded headers and timeouts, and avoid exposing internal services unnecessarily. Never publish production hostnames, credentials or private keys.
+
+These are configuration references; validate them for the NGINX version and deployment environment before production use.
+
+## References
+
+- [NGINX documentation](https://nginx.org/en/docs/)
