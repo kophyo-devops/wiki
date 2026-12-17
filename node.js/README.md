@@ -1,6 +1,15 @@
+![Node.js logo](../assets/project-logos/nodejs.svg)
+
 # Node.js Installation Notes
 
 Server နဲ့ development workstation တွေအတွက် Node.js installation guide တွေကို OS အလိုက် ခွဲထားပါတယ်။ လက်ရှိ support ရှိတဲ့ LTS major version အားလုံးအတွက် guide ထားပြီး Linux မှာ official binary နဲ့ symlink၊ Windows မှာ official MSI နည်း သုံးထားပါတယ်။
+
+## မာတိကာ (Table of Contents)
+
+- [Supported LTS Versions](#toc-section-1)
+- [Installation Guides](#toc-section-2)
+
+<a name="toc-section-1"></a>
 
 ## Supported LTS Versions
 
@@ -13,6 +22,8 @@ Server နဲ့ development workstation တွေအတွက် Node.js instal
 | [v22.24.0](https://nodejs.org/en/blog/release/v22.24.0/) | Jod | Maintenance LTS | 2027-04-30 |
 
 Project ရဲ့ `engines.node`၊ dependency နဲ့ CI/CD runtime ကို စစ်ပြီး version တစ်မျိုးရွေးပါ။ အသစ်စမယ့် project အတွက် Node.js 26 ကို ဦးစားပေးစဉ်းစားနိုင်ပါတယ်။ Node.js 20 နဲ့ အောက်က version တွေ EOL ဖြစ်နေပါပြီ။ နောက်ပိုင်း release အသစ်ထွက်ရင် [official release schedule](https://nodejs.org/en/about/previous-releases) နဲ့ [download archive](https://nodejs.org/en/download) ကို ပြန်စစ်ပါ။
+
+<a name="toc-section-2"></a>
 
 ## Installation Guides
 
