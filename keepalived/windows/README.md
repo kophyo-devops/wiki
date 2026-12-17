@@ -15,4 +15,4 @@ Get-NetNeighbor -AddressFamily IPv4
 
 Failover test အတွင်း client request အောင်မြင်ချိန်၊ timeout နဲ့ recovery ကို မှတ်ထားပါ။ Windows Firewall ကို အကုန်မပိတ်ပါနှင့်။
 
-[Ubuntu 24.04](../ubuntu/24.04-lts/README.md) · [Ubuntu 26.04](../ubuntu/26.04-lts/README.md) · [Windows Server alternatives](../windows-server/README.md)
+[Ubuntu 24.04](../ubuntu/24.04-lts/README.md) · [Ubuntu 26.04.1 LTS](../ubuntu/26.04.1-lts/README.md) · [Windows Server alternatives](../windows-server/README.md)

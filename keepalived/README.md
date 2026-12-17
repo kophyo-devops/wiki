@@ -25,13 +25,13 @@ Keepalived က Linux မှာ VRRP သုံးပြီး Virtual IP (VIP) �
 | Platform | Guide | အသုံးပြုနိုင်မှု |
 |---|---|---|
 | Ubuntu 24.04 LTS | [Installation](./ubuntu/24.04-lts/README.md) | Native Keepalived |
-| Ubuntu 26.04 LTS | [Installation](./ubuntu/26.04-lts/README.md) | Native Keepalived |
+| Ubuntu 26.04.1 LTS | [Installation](./ubuntu/26.04.1-lts/README.md) | Native Keepalived |
 | Oracle Linux 7 | [Installation](./oracle-linux/7/README.md) | Native Keepalived |
-| Oracle Linux 8.3 | [Installation](./oracle-linux/8.3/README.md) | Native Keepalived |
+| Oracle Linux 9.3 | [Installation](./oracle-linux/9.3/README.md) | Native Keepalived |
 | [Windows 10/11](./windows/README.md) | Linux VM နှင့် client test | Native Keepalived မရ |
 | [Windows Server](./windows-server/README.md) | Linux VM / Windows HA alternative | Native Keepalived မရ |
 
-Ubuntu 24.04 နှင့် 26.04 ကို package repository မရောဘဲ သက်ဆိုင်ရာ release အလိုက်တင်ပါ။ Oracle Linux 7 က Extended Support ဖြစ်ပြီး Oracle Linux 8.3 က အဟောင်း update level ဖြစ်ပါတယ်။ Legacy lab အတွက်သာ အခြေခံထားပြီး production မှာ supported/patched update level သုံးပါ။ OS version နဲ့ Keepalived package version ကို သီးခြားစစ်ပါ။
+Ubuntu 24.04 LTS နှင့် 26.04.1 LTS ကို package repository မရောဘဲ သက်ဆိုင်ရာ release အလိုက်တင်ပါ။ Oracle Linux 7 က Extended Support ဖြစ်ပြီး Oracle Linux 9.3 က အဟောင်း update level ဖြစ်ပါတယ်။ Legacy lab အတွက်သာ အခြေခံထားပြီး production မှာ supported/patched update level သုံးပါ။ OS version နဲ့ Keepalived package version ကို သီးခြားစစ်ပါ။
 
 Keepalived service မှာ native Web Admin Dashboard မပါပါ။ systemd logs၊ ip address၊ VRRP packets နှင့် monitoring tool တို့ကနေ စစ်ဆေးနိုင်ပါတယ်။ HAProxy Stats UI က HAProxy ရဲ့ backend health ကို ပြတာဖြစ်ပြီး VIP owner ကို အစားမထိုးပါ။
 
