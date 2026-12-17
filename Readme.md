@@ -4,7 +4,7 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 
 ## Docker
 
-<a href="./docker/"><img src="./assets/project-icons/container.svg" alt="Docker — folder" width="52" height="52" /></a>
+[![Docker — folder](./assets/project-icons/container.svg?raw=true)](./docker/)
 
 - [Docker Installation & Operations](./docker/README.md)
 - [Ubuntu 24.04 LTS](./docker/ubuntu/24.04%20Lts/README.md)
@@ -13,13 +13,13 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 
 ## SSL/TLS Certificates
 
-<a href="./cert-self-sign/"><img src="./assets/project-icons/lock.svg" alt="SSL/TLS Certificates — folder" width="52" height="52" /></a>
+[![SSL/TLS Certificates — folder](./assets/project-icons/lock.svg?raw=true)](./cert-self-sign/)
 
 - [Self-signed SSL/TLS certificate guide](./cert-self-sign/Readme.md)
 
 ## OpenBao
 
-<a href="./openbao/"><img src="./assets/project-icons/vault.svg" alt="OpenBao — folder" width="52" height="52" /></a>
+[![OpenBao — folder](./assets/project-icons/vault.svg?raw=true)](./openbao/)
 
 - [OpenBao overview](./openbao/Readme.md)
 - [Installation & configuration](./openbao/OpenBao_Installation_Configuration.md)
@@ -27,7 +27,7 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 
 ## NGINX
 
-<a href="./nginx/"><img src="./assets/project-icons/network.svg" alt="NGINX — folder" width="52" height="52" /></a>
+[![NGINX — folder](./assets/project-icons/network.svg?raw=true)](./nginx/)
 
 - [NGINX configuration & operations](./nginx/Readme.md)
 - [Load balancer](./nginx/Load%20Balancer/Readme.md)
@@ -36,7 +36,7 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 
 ## Node.js
 
-<a href="./node.js/"><img src="./assets/project-icons/code.svg" alt="Node.js — folder" width="52" height="52" /></a>
+[![Node.js — folder](./assets/project-icons/code.svg?raw=true)](./node.js/)
 
 - [Node.js installation overview](./node.js/README.md)
 - [Linux installation guides](./node.js/linux/README.md)
@@ -47,32 +47,32 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 
 ## Prometheus
 
-<a href="./prometheus/"><img src="./assets/project-icons/chart-no-axes-combined.svg" alt="Prometheus — folder" width="52" height="52" /></a>
+[![Prometheus — folder](./assets/project-icons/chart-no-axes-combined.svg?raw=true)](./prometheus/)
 
 - [Prometheus learning and operations handbook — Phase 01–09](./prometheus/README.md)
 
 ## Suricata
 
-<a href="./suricata/"><img src="./assets/project-icons/shield-check.svg" alt="Suricata — folder" width="52" height="52" /></a>
+[![Suricata — folder](./assets/project-icons/shield-check.svg?raw=true)](./suricata/)
 
 - [Suricata learning and operations handbook — Phase 01–08 & Final Project](./suricata/README.md)
 
 ## PostgreSQL
 
-<a href="./postgresql/"><img src="./assets/project-icons/database.svg" alt="PostgreSQL — folder" width="52" height="52" /></a>
+[![PostgreSQL — folder](./assets/project-icons/database.svg?raw=true)](./postgresql/)
 
 - [PostgreSQL guide](./postgresql/Readme.md)
 
 ## Chrony
 
-<a href="./chrony/"><img src="./assets/project-icons/clock.svg" alt="Chrony — folder" width="52" height="52" /></a>
+[![Chrony — folder](./assets/project-icons/clock.svg?raw=true)](./chrony/)
 
 - [Chrony server](./chrony/server/installation.md)
 - [Chrony client](./chrony/client/installation.md)
 
 ## etcd
 
-<a href="./etcd/"><img src="./assets/project-icons/server.svg" alt="etcd — folder" width="52" height="52" /></a>
+[![etcd — folder](./assets/project-icons/server.svg?raw=true)](./etcd/)
 
 - [etcd guides](./etcd/guided/)
 
