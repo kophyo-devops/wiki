@@ -1,6 +1,12 @@
+![etcd representative icon](../assets/project-icons/server-header.svg)
+
 # Guided note
 
+etcd distributed key-value store အတွက် cluster design၊ OS preparation၊ installation နှင့် configuration လမ်းညွှန်။
+
 service implementation ပြုလုပ်ရာတွင် အဆင်ပြေစေရန်အတွက် guided folder ထဲတွင် step by step process များကို ဖတ်၍ ပြုလုပ်ပါ။
+
+## မာတိကာ (Table of Contents)
 
 - [Design and Planning](./guided/1.%20design_plan.md#design-and-planning)
 - [OS Preparation](./guided/2.%20os_preparation.md#os-preparation)

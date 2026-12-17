@@ -1,3 +1,5 @@
+![Suricata representative icon](../assets/project-icons/shield-check-header.svg)
+
 # Suricata — လေ့လာရန်နှင့် အသုံးပြုရန် လမ်းညွှန်
 
 Suricata က OISF ရဲ့ open-source network security engine ဖြစ်ပါတယ်။ Network packet တွေကို စစ်ဆေးပြီး သတ်မှတ်ထားတဲ့ rule နဲ့ ကိုက်ညီရင် alert ထုတ်ပေးနိုင်သလို inline IPS အနေနဲ့ traffic ကိုလည်း ပိတ်နိုင်ပါတယ်။ IDS၊ IPS နဲ့ Network Security Monitoring (NSM) အတွက် အသုံးပြုပါတယ်။

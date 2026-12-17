@@ -18,3 +18,6 @@ Lucide ၏ ISC license နှင့် Feather-derived icon များအတ�
 | etcd | [server.svg](https://github.com/lucide-icons/lucide/blob/main/icons/server.svg) | `a8b6ad92b3cc90688bfaa4d259dce75b26c81d2e` |
 
 Upstream license: https://github.com/lucide-icons/lucide/blob/main/LICENSE
+
+
+Header variants (`*-header.svg`) reuse the same Lucide sources and license, changing intrinsic dimensions to 112 × 112 only.

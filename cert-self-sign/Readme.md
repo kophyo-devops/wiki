@@ -1,10 +1,32 @@
+![SSL/TLS representative icon](../assets/project-icons/lock-header.svg)
+
 # Self-Signed SSL/TLS Certificate — Manual Configuration Guide
 
+OpenSSL ဖြင့် self-signed TLS certificate ထုတ်ခြင်း၊ client trust နှင့် service configuration အတွက် လမ်းညွှန်။
+
 > Ubuntu / Debian · OpenSSL · Reusable for any service
+
+## မာတိကာ (Table of Contents)
+
+- [English overview](#toc-section-1)
+- [ရည်ရွယ်ချက်](#toc-section-2)
+- [1. Certificate Directory Structure](#toc-section-3)
+- [2. OpenSSL Installation](#toc-section-4)
+- [3. Certificate Name, Domain Name နဲ့ Server IP သတ်မှတ်ခြင်း](#toc-section-5)
+- [4. Self-Signed Certificate ထုတ်ခြင်း](#toc-section-6)
+- [5. File Permission သတ်မှတ်ခြင်း](#toc-section-7)
+- [6. Certificate Information စစ်ဆေးခြင်း](#toc-section-8)
+- [7. နောက်ပိုင်း Nginx မှာ အသုံးပြုမယ့် Path](#toc-section-9)
+- [8. Client Trust](#toc-section-10)
+- [9. ရေရှည်အတွက် အကြံပြုချက်](#toc-section-11)
+
+<a name="toc-section-1"></a>
 
 ## English overview
 
 A reusable operational guide for generating self-signed TLS certificates using OpenSSL, separating certificate storage from application installation, setting private-key permissions, verifying subject alternative names and expiry, and establishing client trust. Intended for controlled lab and internal service environments. For managed enterprise trust at scale, prefer certificates issued by an approved internal CA; for public endpoints, use an appropriate publicly trusted CA. The detailed procedures below are written in Myanmar.
+
+<a name="toc-section-2"></a>
 
 ## ရည်ရွယ်ချက်
 
@@ -13,6 +35,8 @@ Nginx install လုပ်တာနဲ့ certificate ထုတ်တာကိ�
 Application၊ API server ဒါမှမဟုတ် internal service တစ်ခုအတွက် certificate ထုတ်ချင်ရင် certificate name၊ domain နဲ့ IP ကို ပြောင်းပြီး ဒီ guide ကို ပြန်သုံးလို့ရပါတယ်။
 
 သီးသန့် script install လုပ်ဖို့ မလိုပါဘူး။ အောက်က command တွေကို terminal တစ်ခုတည်းမှာ အစဉ်လိုက် run ပါ။
+
+<a name="toc-section-3"></a>
 
 ## 1. Certificate Directory Structure
 
@@ -34,6 +58,8 @@ Certificate တွေကို `/etc/nginx/ssl/` ထဲမှာ မထားဘ
 | `server.crt` | SSL/TLS Certificate — Client များထံ Trust အတွက် ဖြန့်ဝေနိုင်သည်။ |
 | `server.key` | Private Key — လျှို့ဝှက်ထားရန် လိုအပ်သည်။ |
 
+<a name="toc-section-4"></a>
+
 ## 2. OpenSSL Installation
 
 ```bash
@@ -52,6 +78,8 @@ Certificate သိမ်းမယ့် Parent Directory ဆောက်ပါ�
 ```bash
 sudo install -d -o root -g root -m 755 /etc/ssl/local-certs
 ```
+
+<a name="toc-section-5"></a>
 
 ## 3. Certificate Name, Domain Name နဲ့ Server IP သတ်မှတ်ခြင်း
 
@@ -105,6 +133,8 @@ sudo ls -lah "${CERT_DIR}"
 ```
 
 > **သတိပြုရန်:** `server.crt` ဒါမှမဟုတ် `server.key` ရှိပြီးသားဆိုရင် နောက်အဆင့်ကို မလုပ်သေးပါနဲ့။ Certificate အသစ်ထုတ်ရန် နာမည်အသစ်သတ်မှတ်ပါ၊ ဒါမှမဟုတ် ရှိပြီးသား Certificate နဲ့ Key ကို လုံခြုံစွာ Backup လုပ်ပြီး Rotation အဖြစ် ဆောင်ရွက်ပါ။ Shell အသစ်ဖွင့်လျှင် အပေါ်က variable တွေကို ပြန်သတ်မှတ်ရန် လိုပါသည်။
+
+<a name="toc-section-6"></a>
 
 ## 4. Self-Signed Certificate ထုတ်ခြင်း
 
@@ -171,6 +201,8 @@ Certificate သက်တမ်း ပြောင်းချင်ရင် `-d
 
 ဤ Code Blocks များသည် Command အပြည့်အစုံ မဟုတ်ပါဘူး။ အထက်ပါ `openssl req` Command ၏ သက်ဆိုင်ရာ Options နှစ်ခုကို အစားထိုးသုံးရန် ဥပမာများ ဖြစ်ပါတယ်။ တခြား Options များကို မပြောင်းဘဲ ထားနိုင်ပါတယ်။
 
+<a name="toc-section-7"></a>
+
 ## 5. File Permission သတ်မှတ်ခြင်း
 
 Certificate နဲ့ Private Key ကို root ပိုင်ဆိုင်မှုနဲ့ သိမ်းဆည်းပါ။
@@ -208,6 +240,8 @@ drwx------ root root ... <certificate-name>
 ```
 
 ဤ Permission များသည် root နဲ့ Certificate ဖတ်နိုင်သော Host-based Nginx ကဲ့သို့ Service အတွက် ဖြစ်ပါတယ်။ Non-root Service ဒါမှမဟုတ် Container သို့ တိုက်ရိုက်အသုံးပြုမည်ဆိုရင် သက်ဆိုင်ရာ Service Account အတွက်သာ လိုအပ်သည့် Read/Traverse Permission သီးခြားသတ်မှတ်ပါ။ Private Key ကို `644` ဒါမှမဟုတ် `777` မပေးပါနဲ့။
+
+<a name="toc-section-8"></a>
 
 ## 6. Certificate Information စစ်ဆေးခြင်း
 
@@ -283,6 +317,8 @@ sudo openssl x509 \
     -noout -checkend 2592000
 ```
 
+<a name="toc-section-9"></a>
+
 ## 7. နောက်ပိုင်း Nginx မှာ အသုံးပြုမယ့် Path
 
 Nginx Configuration တွင် အောက်ပါအတိုင်း Certificate File နဲ့ Private Key File ကို ရည်ညွှန်းနိုင်ပါတယ်။
@@ -303,6 +339,8 @@ ssl_certificate_key /etc/ssl/local-certs/api-dev/server.key;
 
 အခုအဆင့်တွင် Nginx Installation နဲ့ Configuration လုပ်ရန် မလိုသေးပါ။ Certificate နဲ့ Key ထုတ်၍ စစ်ဆေးပြီး သီးခြားသိမ်းထားရုံသာ ဖြစ်ပါတယ်။
 
+<a name="toc-section-10"></a>
+
 ## 8. Client Trust
 
 Self-Signed Certificate သည် Public CA မှ Sign လုပ်ထားခြင်း မဟုတ်သနဲ့ Browser ဒါမှမဟုတ် Application က အလိုအလျောက် Trust လုပ်မည် မဟုတ်ပါဘူး။
@@ -318,6 +356,8 @@ curl --cacert ./server.crt https://api.example.internal/
 Domain ကို မိမိသတ်မှတ်ထားသော Domain Name နဲ့ အစားထိုးပါ။ Domain က သက်ဆိုင်ရာ Server သို့ Resolve ဖြစ်ရန်နဲ့ HTTPS Service Running ဖြစ်ရန် လိုပါသည်။
 
 `curl -k` ကို ယာယီ Troubleshooting အတွက်သာ သုံးသင့်ပါသည်။ Production Application တွင် Certificate Verification ကို Disable မလုပ်ပါနဲ့။ Client အချို့သည် Self-Signed Leaf Certificate ကို Trust Anchor အဖြစ် လက်မခံနိုင်သောကြောင့် Internal CA သုံးရန် လိုအပ်နိုင်ပါတယ်။
+
+<a name="toc-section-11"></a>
 
 ## 9. ရေရှည်အတွက် အကြံပြုချက်
 

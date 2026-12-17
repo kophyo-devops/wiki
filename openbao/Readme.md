@@ -1,3 +1,5 @@
+![OpenBao representative icon](../assets/project-icons/vault-header.svg)
+
 # OpenBao — Enterprise Secrets Management
 
 A bilingual (English / Myanmar) operational reference for deploying, configuring and using OpenBao to manage application secrets, credentials and access policies. Includes server setup, TLS, authentication, authorization, application integration and maintenance. The examples require environment-specific validation before production use.
@@ -5,6 +7,19 @@ A bilingual (English / Myanmar) operational reference for deploying, configuring
 Database credentials၊ API keys၊ TLS certificates နဲ့ application မှာသုံးတဲ့ secret တွေကို တစ်နေရာတည်းကနေ စီမံချင်ရင် OpenBao သုံးလို့ရပါတယ်။
 
 ဒီ repo မှာ OpenBao server တင်တာကစပြီး user account ဆောက်တာ၊ permission ခွဲပေးတာနဲ့ application ကနေ secret ယူသုံးတဲ့အထိ မှတ်စုလုပ်ထားပါတယ်။
+
+## မာတိကာ (Table of Contents)
+
+- [Documentation](#toc-section-1)
+- [Repository Structure](#toc-section-2)
+- [Installation & Configuration](#toc-section-3)
+- [User Guide](#toc-section-4)
+- [Reference Environment](#toc-section-5)
+- [Getting Started](#toc-section-6)
+- [Security Guidelines](#toc-section-7)
+- [Official References](#toc-section-8)
+
+<a name="toc-section-1"></a>
 
 ## Documentation
 
@@ -15,6 +30,8 @@ Server setup နဲ့ အသုံးပြုပုံကို guide နှ�
 | [Installation & Configuration Guide](./OpenBao_Installation_Configuration.md) | System Administrator နဲ့ DevOps Engineer တွေအတွက် Server Setup, Configuration, Security နဲ့ Maintenance |
 | [User Guide](./OpenBao_User_Guide.md) | Administrator နဲ့ Developer တွေအတွက် User Management, Permissions, Secret Management နဲ့ Application Integration |
 
+<a name="toc-section-2"></a>
+
 ## Repository Structure
 
 ```text
@@ -23,6 +40,8 @@ Server setup နဲ့ အသုံးပြုပုံကို guide နှ�
 ├── OpenBao_Installation_Configuration.md
 └── OpenBao_User_Guide.md
 ```
+
+<a name="toc-section-3"></a>
 
 ## Installation & Configuration
 
@@ -43,6 +62,8 @@ OpenBao ကို အသစ်တင်မယ်ဆိုရင် ဒီ guide 
 
 [Read Installation & Configuration Guide](./OpenBao_Installation_Configuration.md)
 
+<a name="toc-section-4"></a>
+
 ## User Guide
 
 Server အဆင်သင့်ဖြစ်ရင် user account ဆောက်တာ၊ project အလိုက် permission ခွဲတာနဲ့ application ကနေ secret ယူသုံးတာကို ဒီ guide အတိုင်း ဆက်လုပ်ပါ။
@@ -61,6 +82,8 @@ Server အဆင်သင့်ဖြစ်ရင် user account ဆောက�
 - User and Access Acceptance Checklist
 
 [Read User Guide](./OpenBao_User_Guide.md)
+
+<a name="toc-section-5"></a>
 
 ## Reference Environment
 
@@ -81,6 +104,8 @@ Installation နဲ့ configuration နမူနာတွေကို အော
 
 IP Address, Domain Name, Username နဲ့ Project Name တွေကို ကိုယ့် Environment နဲ့ ကိုက်ညီအောင် ပြောင်းသုံးပါ။ Version မတူရင် Command နဲ့ Configuration တချို့ ကွာနိုင်တဲ့အတွက် Production မှာ မသုံးခင် Staging မှာ အရင်စမ်းသပ်ပါ။
 
+<a name="toc-section-6"></a>
+
 ## Getting Started
 
 1. [Installation & Configuration Guide](./OpenBao_Installation_Configuration.md) အတိုင်း OpenBao ကို Install လုပ်ပါ။ Server ရှိပြီးသားဆိုရင် Existing Deployment Inspection အပိုင်းကနေ စပါ။
@@ -88,6 +113,8 @@ IP Address, Domain Name, Username နဲ့ Project Name တွေကို က�
 3. [User Guide](./OpenBao_User_Guide.md) အတိုင်း Authentication Methods, ACL Policies နဲ့ User Accounts တွေ ပြင်ဆင်ပါ။
 4. User နဲ့ Application တစ်ခုချင်းစီကို လိုအပ်တဲ့ Secret Access ပဲ ပေးပါ။
 5. Audit Logging, Monitoring, Backup နဲ့ Restore အဆင်ပြေကြောင်း စစ်ပြီးမှ Production မှာ သုံးပါ။
+
+<a name="toc-section-7"></a>
 
 ## Security Guidelines
 
@@ -99,6 +126,8 @@ IP Address, Domain Name, Username နဲ့ Project Name တွေကို က�
 - Root Token, Unseal Keys, Passwords, Private Keys, Secret IDs, တကယ်အသုံးပြုနေတဲ့ `.env` Files, Audit Logs နဲ့ Backup Files တွေကို Git Repository ပေါ် မတင်ပါနဲ့။
 - အသုံးပြုနေဆဲ Server မှာ `operator init` ပြန်လုပ်တာ၊ Storage Volume ဖျက်တာ၊ Auth Method disable လုပ်တာမျိုး မလုပ်ခင် သက်ရောက်မှုနဲ့ Recovery Procedure ကို အရင်စစ်ပါ။
 - Backup ပုံမှန်ယူပြီး Restore လုပ်လို့ရမရ စမ်းသပ်ထားပါ။
+
+<a name="toc-section-8"></a>
 
 ## Official References
 
