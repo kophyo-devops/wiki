@@ -1,0 +1,10 @@
+# Merge under the existing auths map; keep generated modules.
+auths:
+  network_v3:
+    version: 3
+    security_level: authPriv
+    username: REPLACE_USERNAME
+    password: REPLACE_AUTH_PASSWORD
+    auth_protocol: SHA
+    priv_protocol: AES
+    priv_password: REPLACE_PRIV_PASSWORD

@@ -2,6 +2,8 @@
 
 [မာတိကာသို့](../README.md)
 
+<img src="../assets/grafana-dashboard.svg" alt="grafana dashboard" width="960" />
+
 ## 1. Installation
 
 Ubuntu မှာ [Official APT Installation Guide](https://grafana.com/docs/grafana/latest/setup-grafana/installation/debian/) အတိုင်း Signed Repository ထည့်ပြီး grafana Package Install လုပ်ပါ။ Phase 02 က Compose သုံးထားရင် ထပ်တင်ဖို့ မလိုပါဘူး။
@@ -61,4 +63,52 @@ Data Source ချိတ်မရရင် Laptop ကနေမဟုတ်ဘဲ
 
 Server နှစ်လုံးနဲ့ Dashboard စမ်းပြီး Target တစ်လုံး Down ဖြစ်တဲ့အခါ ဘယ်လိုပြမလဲ ကြည့်ပါ။ JSON Export ပြန် Import လုပ်ကြည့်ပြီး Viewer Account က Dashboard ပြင်လို့မရကြောင်း စစ်ပါ။
 
+## 7. Ubuntu မှာ APT နဲ့ Grafana တင်နည်း အပြည့်အစုံ
+
+MON VM မှာ sudo သုံးပြီး အောက်ပါအတိုင်း Install လုပ်ပါ။
+```bash
+sudo apt-get update
+sudo apt-get install -y apt-transport-https ca-certificates wget gnupg
+sudo install -d -m 0755 /etc/apt/keyrings
+wget -qO- https://apt.grafana.com/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/grafana.gpg
+sudo chmod 644 /etc/apt/keyrings/grafana.gpg
+echo 'deb [signed-by=/etc/apt/keyrings/grafana.gpg] https://apt.grafana.com stable main' | sudo tee /etc/apt/sources.list.d/grafana.list
+sudo apt-get update
+apt-cache policy grafana
+sudo apt-get install -y grafana
+sudo systemctl enable --now grafana-server
+curl -fsS http://127.0.0.1:3000/api/health
+```
+
+Existing Keyring ရှိရင် overwrite မလုပ်ခင် Key Rotation ဖြစ်မဖြစ် စစ်ပါ။ /etc/grafana/grafana.ini မှာ [server] အောက် http_addr = 127.0.0.1 သတ်မှတ်ပြီး Restart လုပ်နိုင်ပါတယ်။ အပြင်က ကြည့်ဖို့ SSH Tunnel သုံးပါ။
+```bash
+ssh -L 3000:127.0.0.1:3000 user@MON_IP
+```
+
+## 8. Dashboard ကို Import မလုပ်ဘဲ ကိုယ်တိုင် ဆောက်ခြင်း
+
+1. Dashboards → New → New dashboard → Add visualization ကို နှိပ်ပါ။
+2. Prometheus Data Source ရွေးပါ။
+3. Query ကို Code Mode နဲ့ ရေးပါ။ CPU Panel အတွက် Phase 05 ထဲက CPU Query သုံးပါ။
+4. Visualization ကို Time series၊ Unit ကို Percent (0–100) သတ်မှတ်ပါ။
+5. Legend ကို instance အလိုက် ပြပါ။ Apply/Save လုပ်ပါ။
+6. Stat Panel တစ်ခုမှာ sum(up{job="linux"}) ထည့်ပြီး Up Target Count ပြပါ။
+7. Memory နဲ့ Disk Panel ကို အထက်က Table အတိုင်း ထပ်ထည့်ပါ။
+
+ဒီ repo ထဲမှာ [dashboard.json](./dashboard.json) ကိုပါ ထည့်ထားပါတယ်။ Import → Upload dashboard JSON file ကနေ ဖွင့်နိုင်ပါတယ်။ Data Source UID ကို prometheus-main လို့ သတ်မှတ်ထားတဲ့ Provisioning File နဲ့ တွဲသုံးဖို့ ရည်ရွယ်ထားပါတယ်။ UI Version အလိုက် Menu Name ကွာနိုင်ပါတယ်။
+
+## 9. Provisioning ကို File နဲ့လုပ်ခြင်း
+
+```bash
+sudo install -d /var/lib/grafana/dashboards
+sudo install -m 0644 dashboard.json /var/lib/grafana/dashboards/linux.json
+sudo install -m 0644 datasource.yml /etc/grafana/provisioning/datasources/prometheus.yml
+sudo install -m 0644 dashboard-provider.yml /etc/grafana/provisioning/dashboards/linux.yml
+sudo systemctl restart grafana-server
+sudo journalctl -u grafana-server -n 50 --no-pager
+```
+
+Provisioned Dashboard ကို Git ထဲက JSON ပြင်ပြီး စီမံပါ။ UI မှာ ပြင်ထားတာကို နောက်ပိုင်း File Update က overwrite လုပ်နိုင်ပါတယ်။
+
 ကိုးကားရန်: https://grafana.com/docs/grafana/latest/datasources/prometheus/
+

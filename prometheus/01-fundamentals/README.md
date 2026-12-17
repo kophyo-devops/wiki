@@ -2,6 +2,12 @@
 
 [မာတိကာသို့](../README.md)
 
+<img src="../assets/architecture.svg" alt="architecture" width="960" />
+
+<img src="../assets/metric-types.svg" alt="metric types" width="960" />
+
+<img src="../assets/pull-push.svg" alt="pull push" width="960" />
+
 ## 1. Prometheus ဘာလုပ်ပေးသလဲ
 
 Server တစ်လုံး CPU တက်နေတာ၊ API Response Time ကြာနေတာ၊ Database Connection များနေတာကို အချိန်နဲ့အမျှ စောင့်ကြည့်နိုင်ဖို့ Prometheus ကို သုံးပါတယ်။ Target တွေဆီက Metrics ကို HTTP နဲ့ သွားယူပြီး TSDB ထဲမှာ သိမ်းထားပါတယ်။ ဒီအချက်အလက်တွေကို PromQL နဲ့ ပြန်ရှာနိုင်သလို Alert Rule သတ်မှတ်ပြီး Notification ပို့လို့လည်း ရပါတယ်။
@@ -57,4 +63,36 @@ Phase 02 ပြီးတဲ့အခါ /metrics နဲ့ /targets ကို �
 
 RED (Rate, Errors, Duration) ကို Application မှာ၊ USE (Utilization, Saturation, Errors) ကို Infrastructure မှာ သုံးလေ့ရှိပါတယ်။ Metrics နဲ့ မသိနိုင်တဲ့ Error အသေးစိတ်ကို Logs၊ Service တစ်ခုကနေ တစ်ခုဆီ ကြာချိန်ကို Traces နဲ့ ဆက်စစ်နိုင်ပါတယ်။
 
+## 7. Metrics ကို ကိုယ်တိုင် စမ်းကြည့်ခြင်း
+
+Monitoring မှာ အသုံးများတဲ့ Port တွေကို အရင် မှတ်ထားပါ။
+
+| Service | TCP Port | ဘယ်သူက ခေါ်မလဲ |
+| --- | ---: | --- |
+| Prometheus | 9090 | Grafana၊ Operations |
+| Grafana | 3000 | Operations |
+| Alertmanager | 9093 | Prometheus |
+| Node Exporter | 9100 | Prometheus |
+| Blackbox Exporter | 9115 | Prometheus |
+| SNMP Exporter | 9116 | Prometheus |
+| PostgreSQL Exporter | 9187 | Prometheus |
+| Redis Exporter | 9121 | Prometheus |
+| Nginx Exporter | 9113 | Prometheus |
+
+Phase 02 တင်ပြီးရင် Query UI မှာ up ရေးပြီး Execute နှိပ်ပါ။ HTTP API ကနေလည်း အတူတူ စစ်နိုင်ပါတယ်။
+```bash
+curl -fsS http://127.0.0.1:9090/metrics | head -n 20
+curl -fsSG http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=up'
+curl -fsS http://127.0.0.1:9090/api/v1/targets
+```
+
+JSON result ထဲက metric မှာ Label တွေ၊ value မှာ Unix Timestamp နဲ့ Value ပါပါတယ်။ Target Status ကို up နဲ့ စစ်ပြီး scrape_duration_seconds ကို Scrape Timeout နဲ့ နှိုင်းပါ။ Sample တွေ အရမ်းများနေတယ်ဆို scrape_samples_scraped ကို Job အလိုက် စစ်ပါ။
+
+ဥပမာ Counter က 10:00 မှာ 1000၊ 10:05 မှာ 4000 ဆို Request 3000 တိုးလာတာပါ။ တစ်စက္ကန့်ပျမ်းမျှ 10 Request ဖြစ်ပါတယ်။ Gauge ဆို အချိန်တစ်ခုက တန်ဖိုးအတိုင်း ကြည့်ရပြီး Counter လို rate() အမြဲသုံးဖို့ မလိုပါဘူး။
+
+## 8. သိမ်းထားတဲ့ Data ဘယ်လိုပျောက်နိုင်လဲ
+
+Head ထဲက Samples ကို WAL နဲ့ ကာကွယ်ထားပြီး နောက်ပိုင်း Persistent Block ဖြစ်လာပါတယ်။ Retention ကျော်ရင် Block ဟောင်းတွေ ဖယ်ရှားပါတယ်။ Service Restart လုပ်တာနဲ့ History အကုန်ပျောက်တာ မဟုတ်ပါဘူး။ Data Directory သို့မဟုတ် Volume ဖျက်လိုက်ရင်တော့ ဆုံးရှုံးနိုင်ပါတယ်။ Lab မှာ Service Restart မလုပ်ခင်နဲ့ လုပ်ပြီးနောက် up[5m] ကို Query လုပ်ပြီး History ရှိသေးလား စစ်ပါ။
+
 ကိုးကားရန်: https://prometheus.io/docs/introduction/overview/ · https://prometheus.io/docs/concepts/metric_types/
+

@@ -2,6 +2,8 @@
 
 [မာတိကာသို့](../README.md)
 
+<img src="../assets/application-flow.svg" alt="application flow" width="960" />
+
 ## 1. ဘာတွေ စောင့်ကြည့်ရမလဲ
 
 CPU နဲ့ RAM ပုံမှန်ဖြစ်နေပေမယ့် API Error တက်နေတာ ဖြစ်နိုင်ပါတယ်။ Application ဘက်မှာ Request Rate၊ Error Rate၊ Duration (RED) နဲ့ Resource Saturation၊ Dependency Health တို့ကို တွဲကြည့်ရပါတယ်။
@@ -102,4 +104,67 @@ Ticketing System ဆို tickets_created_total၊ tickets_open၊ ticket_resol
 
 Availability SLI ကို အောင်မြင်တဲ့ Eligible Request / Eligible Request စုစုပေါင်းနဲ့ တွက်ပါ။ SLO 99.9% ကို ရက် 30 အတွက် သတ်မှတ်ထားရင် Error Budget 0.1% ဖြစ်ပါတယ်။ Burn Rate က လက်ရှိ Error Ratio / 0.001 ဖြစ်ပါတယ်။ Alert မထုတ်ခင် Traffic နည်းချိန်နဲ့ Data ပျောက်ချိန်ကို စမ်းပါ။
 
+## 8. Next.js မှာ Metrics Route ထည့်နည်း
+
+Next.js App Router ရှိပြီးသား Project မှာ npm install prom-client လုပ်ပါ။ [nextjs/metrics.ts](./nextjs/metrics.ts) ကို src/lib/metrics.ts၊ [nextjs/route.ts](./nextjs/route.ts) ကို src/app/api/metrics/route.ts အဖြစ် ကူးပါ။ Project မှာ @/ Alias မရှိရင် Import Path ပြောင်းပါ။ npm run dev နဲ့ Run ပြီး စစ်ပါ။
+```bash
+curl -fsS http://localhost:3000/api/metrics | head -n 20
+```
+
+Default Runtime Metrics အပြင် Request Counter/Histogram ပါထည့်ချင်ရင် Express Example ထဲက Metric Definition ကို သင့် Route Handler Wrapper ထဲ ပြန်သုံးပါ။ PM2 Cluster Worker များတဲ့အခါ Load Balancer တစ်ခုတည်းမှ မယူဘဲ Per-worker Collection သို့မဟုတ် Aggregation သီးခြားပြင်ပါ။
+
+## 9. PostgreSQL Exporter ကို တကယ်ချိတ်ခြင်း
+
+Ubuntu DB VM မှာ Package ရှိမရှိ စစ်ပြီး တင်ပါ။
+```bash
+apt-cache policy prometheus-postgres-exporter
+sudo apt install -y prometheus-postgres-exporter
+systemctl cat prometheus-postgres-exporter
+sudo systemctl edit prometheus-postgres-exporter
+```
+
+Override မှာ EnvironmentFile ကို ထည့်ပါ။
+```ini
+[Service]
+EnvironmentFile=/etc/prometheus/postgres-exporter.env
+```
+
+Protected File ကို sudoedit နဲ့ ဖန်တီးပြီး အောက်ပါအတိုင်း ထည့်ပါ။ Password ထဲက URI Reserved Characters တွေကို Percent-encode လုပ်ပါ။ CA Path နဲ့ Hostname ကို Certificate နဲ့ ကိုက်ညီအောင် ပြောင်းပါ။
+```dotenv
+DATA_SOURCE_NAME=postgresql://prometheus:REPLACE_PASSWORD@db.lab.example:5432/postgres?sslmode=verify-full&sslrootcert=/etc/ssl/certs/lab-ca.crt
+```
+
+Root-only 0600 သတ်မှတ်ပြီး systemd Restart လုပ်ပါ။ Database pg_hba.conf မှာ Monitoring Connection ကိုသာ ခွင့်ပြုပါ။ TLS မတင်ရသေးရင် Lab-only Local Connection ကို သီးခြား စီမံပါ။
+```bash
+sudo chmod 600 /etc/prometheus/postgres-exporter.env
+sudo systemctl daemon-reload
+sudo systemctl enable --now prometheus-postgres-exporter
+sudo systemctl restart prometheus-postgres-exporter
+curl -fsS http://127.0.0.1:9187/metrics | grep '^pg_up'
+```
+
+pg_up=1 မှ Database Connection အောင်မြင်တာပါ။ Prometheus up=1 တစ်ခုတည်းနဲ့ မလုံလောက်ပါဘူး။
+
+## 10. Redis နဲ့ Nginx Exporter တင်ခြင်း
+
+Redis Exporter အတွက် Version ရွေး၊ Official linux-amd64 Archive Download/Checksum စစ်ပြီး Extract လုပ်ပါ။ Password File ကို Protected Path မှာ သိမ်းပါ။ Binary ကို Service Account နဲ့ Run ပါ။ Nginx Exporter အတွက်လည်း အလားတူလုပ်ပါ။ Lab မှာ foreground နဲ့ အရင်စမ်းနိုင်ပါတယ်။
+```bash
+./redis_exporter --redis.addr=redis://127.0.0.1:6379 --web.listen-address=0.0.0.0:9121
+./nginx-prometheus-exporter --nginx.scrape-uri=http://127.0.0.1:8081/nginx_status
+```
+
+ပထမ Command က Auth မပါတဲ့ isolated lab Redis အတွက်သာ ဖြစ်ပါတယ်။ Auth/TLS ရှိရင် Exporter Version ရဲ့ --help နဲ့ Flag စစ်ပြီး ACL Username၊ Password File၊ TLS CA သတ်မှတ်ပါ။ Redis Exporter အတွက် Protected REDIS_PASSWORD_FILE ကို Version က ပံ့ပိုးကြောင်း စစ်ပါ။ Production မှာ Password မပါတဲ့ Redis မသုံးပါနဲ့။ TCP 9121/9113 ကို MON IP ကသာ ခေါ်နိုင်အောင် ကန့်သတ်ပါ။
+
+[application-scrape.yml](./application-scrape.yml) ကို Prometheus scrape_configs နဲ့ ပေါင်းပါ။ တကယ်တင်ထားတဲ့ Exporter Job တွေကိုသာ Enable လုပ်ပါ။
+
+## 11. Request နဲ့ Error တမင်ဖန်တီးပြီး စစ်ခြင်း
+
+```bash
+for i in $(seq 1 30); do curl -s http://localhost:4000/api/users >/dev/null; sleep 1; done
+for i in $(seq 1 5); do curl -s http://localhost:4000/api/error >/dev/null; sleep 1; done
+```
+
+Scrape Interval အနည်းဆုံး နှစ်ကြိမ်ကျော်မှ rate() Query ကို ကြည့်ပါ။ Request Count၊ 5xx Rate နဲ့ P95 ကို Dashboard မှာ နှိုင်းပါ။ Production URL မှာ Error Traffic တမင် မဖန်တီးပါနဲ့။
+
 ကိုးကားရန်: https://github.com/siimon/prom-client · https://github.com/prometheus-community/postgres_exporter · https://github.com/oliver006/redis_exporter · https://github.com/nginx/nginx-prometheus-exporter
+

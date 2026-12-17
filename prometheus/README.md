@@ -2,6 +2,10 @@
 
 Prometheus ကို အခြေခံကနေ Production Environment မှာ အသုံးပြုနိုင်တဲ့အထိ အဆင့်လိုက် လေ့လာနိုင်ဖို့ ဒီစာစုကို ပြုစုထားပါတယ်။ အစပိုင်းမှာ Ubuntu VM တွေနဲ့ စမ်းပြီး Kubernetes အပိုင်းကို နောက်မှ ဆက်သွားပါမယ်။
 
+<img src="./assets/architecture.svg" alt="Prometheus architecture" width="960" />
+
+ပုံတွေက ဒီ repo ထဲမှာပဲ သိမ်းထားတဲ့ Diagram နဲ့ နမူနာ UI တွေဖြစ်ပါတယ်။ Live Screenshot မဟုတ်ပါဘူး။ Guide တစ်ခုစီမှာ Command၊ Configuration နဲ့ စမ်းသပ်ပုံတွေ ပါပါတယ်။ External Link တွေက Version၊ Vendor Compatibility နဲ့ နောက်ထပ်အချက်အလက် ပြန်စစ်ဖို့ ထားတာပါ။
+
 | အပိုင်း | လေ့လာရမည့်အကြောင်းအရာ |
 | --- | --- |
 | [Phase 01](./01-fundamentals/README.md) | Prometheus အခြေခံ၊ Metrics နှင့် TSDB |

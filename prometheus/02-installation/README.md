@@ -2,6 +2,10 @@
 
 [မာတိကာသို့](../README.md)
 
+<img src="../assets/lab-topology.svg" alt="lab topology" width="960" />
+
+<img src="../assets/targets-ui.svg" alt="targets ui" width="960" />
+
 ## 1. Lab အတွက် VM ပြင်ဆင်ခြင်း
 
 Ubuntu 24.04 LTS amd64 ကို အခြေခံထားပါတယ်။ Ubuntu 26.04 LTS သုံးရင် Package နဲ့ Software Compatibility ကို အရင်စစ်ပါ။
@@ -88,4 +92,53 @@ curl -fsS http://127.0.0.1:9090/-/ready
 
 Permission Error ဆို Service Account နဲ့ Directory Permission ကို စစ်ပါ။ Port Bind မရရင် Port တူနေသလား ကြည့်ပါ။ Target Down ဆို /targets ထဲက Error ကို ဖတ်ပြီး Prometheus ရှိတဲ့ Network Namespace ကနေ Endpoint ကို ခေါ်စမ်းပါ။
 
+## 6. Checksum ကို Command နဲ့ စစ်ခြင်း
+
+Download Page မှာ ပြထားတဲ့ SHA256 တန်ဖိုးကို ကူးပြီး အောက်ပါအတိုင်း စစ်နိုင်ပါတယ်။ Archive နာမည်နဲ့ Version ကို မပြောင်းမိဖို့ သတိထားပါ။
+```bash
+cd /tmp
+read -rp 'Official SHA256: ' EXPECTED
+printf '%s  %s\n' "$EXPECTED" "prometheus-$V.linux-amd64.tar.gz" | sha256sum -c -
+# OK ဖြစ်မှ Extract လုပ်ပါ။
+```
+
+Config File တည်နေရာနဲ့ Permission မှန်မမှန် အောက်ပါအတိုင်း စစ်ပါ။
+```bash
+sudo -u prometheus /opt/prometheus/current/promtool check config /etc/prometheus/prometheus.yml
+sudo systemctl reload prometheus
+sudo journalctl -u prometheus --since '5 minutes ago' --no-pager
+curl -fsS http://127.0.0.1:9090/api/v1/status/config
+```
+
+## 7. Docker Compose ကို အစကနေ စမ်းခြင်း
+
+Docker Engine ရှိပြီးသား VM မှာ ဒီ Folder ကို Terminal နဲ့ ဖွင့်ပါ။
+```bash
+docker version
+docker compose version
+read -rp 'Prometheus image tag (include v if required): ' P
+read -rp 'Grafana image tag: ' G
+printf 'PROMETHEUS_VERSION=%s\nGRAFANA_VERSION=%s\n' "$P" "$G" > .env
+docker compose config
+docker compose pull
+docker compose up -d
+curl -fsS http://127.0.0.1:9090/-/ready
+docker compose exec prometheus promtool check config /etc/prometheus/prometheus.yml
+```
+
+Compose မှာ Alert Rules ထပ်ထည့်ရင် prometheus.yml ရဲ့ rule_files နဲ့ Volume Mount ကိုပါ ထည့်ရပါမယ်။ Grafana Data Source အတွက် Service Name သုံးပါ။ Host ပေါ်က Port ကို SSH Tunnel နဲ့ ဖွင့်ကြည့်နိုင်ပါတယ်။
+
+## 8. ရလဒ်စစ်ဆေးရန်
+
+| စစ်ရမည့်အရာ | အောင်မြင်လျှင် |
+| --- | --- |
+| /-/healthy | HTTP 200 |
+| /-/ready | HTTP 200 |
+| Query up{job="prometheus"} | 1 |
+| systemctl is-active prometheus | active |
+| Restart ပြီး History | Data Directory/Volume မဖျက်ထားရင် ကျန်နေမည် |
+
+Service ရပ်ဖို့ systemctl stop prometheus သုံးနိုင်ပါတယ်။ Config ပြင်ပြီး Reload မအောင်မြင်ရင် Log ထဲက Error ကို ဖတ်၊ Backup Config ပြန်ထားပြီး Reload လုပ်ပါ။
+
 ကိုးကားရန်: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+

@@ -2,6 +2,10 @@
 
 [မာတိကာသို့](../README.md)
 
+<img src="../assets/exporter-flow.svg" alt="exporter flow" width="960" />
+
+<img src="../assets/targets-ui.svg" alt="targets ui" width="960" />
+
 ## 1. Node Exporter
 
 Linux VM တစ်လုံးရဲ့ CPU၊ RAM၊ Disk၊ Network နဲ့ OS Metrics တွေယူဖို့ Node Exporter သုံးပါတယ်။ APP နဲ့ DB VM နှစ်လုံးစလုံးမှာ အောက်ပါအတိုင်း Install လုပ်ပါ။
@@ -68,4 +72,58 @@ up=0 ဆို DNS၊ Route၊ TCP၊ Firewall၊ TLS နဲ့ Timeout ကိ�
 
 Lab မှာ Linux VM နှစ်လုံး၊ HTTPS Endpoint တစ်ခု၊ ခွင့်ပြုချက်ရှိတဲ့ SNMP Device တစ်လုံးကို စမ်းပါ။ ပုံမှန်အခြေအနေ၊ ပြဿနာဖြစ်ချိန်နဲ့ ပြန်ကောင်းချိန်ကို မှတ်ထားပါ။
 
+## 6. Node Exporter Target ကို သေချာစစ်ခြင်း
+
+MON မှာ အောက်ပါ Command တွေ Run ပါ။ IP ကို Lab IP နဲ့ အစားထိုးပါ။
+```bash
+curl -fsS http://192.0.2.20:9100/metrics | grep '^node_cpu_seconds_total' | head
+curl -fsSG http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=up{job="linux"}'
+```
+
+UFW သုံးနေပြီး အခြား Broad Allow Rule မရှိကြောင်း စစ်ပြီးမှ APP/DB VM မှာ Monitoring IP ကို ခွင့်ပြုပါ။
+```bash
+sudo ufw status numbered
+sudo ufw allow from 192.0.2.10 to any port 9100 proto tcp
+```
+
+## 7. Blackbox Job တစ်ခုလုံး ထည့်ခြင်း
+
+HTTP/TCP/ICMP ကို Module သီးခြားသုံးပါ။ Prometheus မှာ [scrape-jobs.yml](./scrape-jobs.yml) ထဲက website Job ကို ထည့်ပြီး HTTP URL အစား TCP Endpoint စမ်းချင်ရင် module ကို tcp_connect၊ Target ကို hostname:port အဖြစ် ပြောင်းပြီး Job Name သီးခြားပေးပါ။ Blackbox Exporter ရဲ့ /probe?debug=true က Probe Error ကို ပိုအသေးစိတ် ပြပါတယ်။
+```bash
+curl -fsSG http://127.0.0.1:9115/probe --data-urlencode 'target=example.com:443' --data-urlencode 'module=tcp_connect' --data-urlencode 'debug=true'
+```
+
+## 8. SNMP Exporter Binary နဲ့ SNMPv3
+
+MON မှာ amd64 Official Archive ကို ရွေးပြီး SHA256 စစ်ပါ။ snmp.yml ပါတဲ့ Release Archive ကို Extract လုပ်ပါ။ Config မှာ if_mib Module ရှိမရှိ စစ်ပါ။ Existing Module ကို မဖျက်ဘဲ auths အောက် network_v3 Profile ထည့်နိုင်ပါတယ်။ [snmp-auth.example.yml](./snmp-auth.example.yml) မှာ နမူနာရှိပါတယ်။ Password တွေကို Git မှာ မသိမ်းပါနဲ့။
+```bash
+read -rp 'SNMP exporter version without v: ' V
+cd /tmp
+wget "https://github.com/prometheus/snmp_exporter/releases/download/v$V/snmp_exporter-$V.linux-amd64.tar.gz"
+sha256sum "snmp_exporter-$V.linux-amd64.tar.gz"
+# Official checksum တိုက်စစ်ပြီးမှ Extract လုပ်ပါ။
+tar xzf "snmp_exporter-$V.linux-amd64.tar.gz"
+cd "snmp_exporter-$V.linux-amd64"
+sudo apt install -y snmp
+# snmp.yml ရဲ့ auths အောက်မှာ network_v3 ကို ပြင်ပါ။
+./snmp_exporter --config.file=snmp.yml --web.listen-address=127.0.0.1:9116
+```
+
+နောက် Terminal မှာ ခွင့်ပြုထားတဲ့ Switch ကို Probe လုပ်ပါ။
+```bash
+curl -fsSG http://127.0.0.1:9116/snmp --data-urlencode 'target=192.0.2.40' --data-urlencode 'auth=network_v3' --data-urlencode 'module=if_mib'
+```
+
+Production အတွက် Dedicated Account၊ protected Config၊ systemd Service နဲ့ Restart Policy ထည့်ပါ။ Vendor MIB အသစ်လိုရင် Generator ရဲ့ Source Tag ကို Exporter Tag နဲ့ တူအောင် ရွေးပြီး MIB dependencies ပြင်ဆင်၊ generator.yml မှာ walk နဲ့ lookup သတ်မှတ်၊ generated snmp.yml ကို staging မှာ စစ်ပါ။ Device တစ်ခုစီအလိုက် MIB ဖိုင် လိုအပ်တာကြောင့် Vendor MIB အားလုံးကို ဒီ repo မှာ မထည့်ထားပါဘူး။
+
+## 9. Interface Utilization နမူနာ
+
+```promql
+100 * rate(ifHCInOctets[5m]) * 8 / (ifHighSpeed * 1000000)
+(ifOperStatus != 1) and on(instance,ifIndex) (ifAdminStatus == 1)
+```
+
+Metric Labels တူမှ ပထမ Query တွက်လို့ရပါမယ်။ Speed 0 ဖြစ်တဲ့ Virtual Interface ကို Filter လုပ်ပါ။ ဒုတိယ Query မှာ Critical Interface Label ကို ထပ်ကန့်သတ်ပြီးမှ Alert ထုတ်ပါ။
+
 ကိုးကားရန်: https://github.com/prometheus/node_exporter · https://github.com/prometheus/blackbox_exporter · https://github.com/prometheus/snmp_exporter
+

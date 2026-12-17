@@ -2,6 +2,8 @@
 
 [မာတိကာသို့](../README.md)
 
+<img src="../assets/kubernetes-flow.svg" alt="kubernetes flow" width="960" />
+
 ## 1. Kubernetes မှာ ဘာကွာသလဲ
 
 Pod IP တွေက Restart နဲ့ Scaling ကြောင့် ပြောင်းနိုင်ပါတယ်။ Static Target List ကို အမြဲလိုက်ပြင်မယ့်အစား Service Discovery သုံးရပါတယ်။
@@ -91,4 +93,56 @@ Dedicated Namespace၊ RBAC၊ NetworkPolicy၊ Persistent Volume၊ Anti-affini
 
 Lab မှာ Application Replica တိုးတာ၊ Node Drain လုပ်တာ၊ Monitoring Pod Restart ဖြစ်တာကို စမ်းပြီး Metrics Collection ပြန်ရမရ စစ်ပါ။
 
+## 7. Application ကို Cluster ထဲ ထည့်ပြီး Scrape စမ်းခြင်း
+
+[demo-deployment.yaml](./demo-deployment.yaml) မှာ Phase 07 Express App ကို Image Build လုပ်ထားပြီးသား ဖြစ်ဖို့လိုပါတယ်။ [Dockerfile](../07-application-monitoring/Dockerfile) ကို Phase 07 Folder ထဲမှာ Build လုပ်ပါ။ Cluster Node တွေ Pull လုပ်နိုင်တဲ့ Registry Tag သုံးပါ။ Docker Desktop Lab ဆို Local Image Availability ကို သီးခြားစစ်ပါ။
+```bash
+docker build -t registry.example.invalid/lab/demo-api:1.0.0 ../07-application-monitoring
+# registry.example.invalid ကို တကယ်သုံးခွင့်ရှိတဲ့ Registry နဲ့ ပြောင်းပါ။
+docker push registry.example.invalid/lab/demo-api:1.0.0
+# demo-deployment.yaml ထဲက image ကို အဲဒီ Tag နဲ့ ပြောင်းပါ။
+kubectl apply -f demo-deployment.yaml
+kubectl rollout status deployment/demo-api -n default
+kubectl apply -f service-monitor.yaml
+kubectl get endpointslices -n default -l kubernetes.io/service-name=demo-api
+```
+
+Prometheus UI ကို Port Forward လုပ်ပြီး /targets ကြည့်ပါ။ Service Name ကို kubectl get svc -n monitoring နဲ့ ရှာပါ။
+```bash
+kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090
+```
+
+Target ပေါ်လာပြီး up=1 ဖြစ်ရပါမယ်။ Cluster ထဲမှာ Application Label တူတဲ့ Pod နှစ်ခု ဖြစ်အောင် scale လုပ်ပြီး Target အရေအတွက် တိုးလာလား စစ်ပါ။
+```bash
+kubectl scale deployment/demo-api --replicas=2
+kubectl get pods -l app=demo-api -o wide
+kubectl -n monitoring get prometheus -o yaml
+kubectl -n monitoring get servicemonitor demo-api -o yaml
+```
+
+## 8. PodMonitor နှင့် Grafana
+
+[pod-monitor.yaml](./pod-monitor.yaml) က Pod ပေါ်က metrics Named Port ကို တိုက်ရိုက် ရွေးပါတယ်။ ServiceMonitor နဲ့ တူညီတဲ့ Pod ကို တစ်ပြိုင်နက် Scrape မလုပ်မိအောင် Lab မှာ ServiceMonitor ဖယ်ပြီးမှ စမ်းပါ။ Grafana Access အတွက် Service Name စစ်ပြီး Port Forward လုပ်ပါ။
+```bash
+kubectl -n monitoring port-forward svc/monitoring-grafana 3000:80
+# သီးခြား terminal မှာ initial admin password ရယူပါ။
+kubectl -n monitoring get secret monitoring-grafana -o jsonpath='{.data.admin-password}' | base64 -d; echo
+```
+
+Default Kubernetes Dashboards မှာ Namespace၊ Node၊ Pod အလိုက် Filter စမ်းပါ။ Password ကို Screen Share သို့မဟုတ် Git မှာ မထည့်ပါနဲ့။
+
+## 9. Troubleshooting အစဉ်
+
+```bash
+kubectl -n monitoring get pods
+kubectl -n monitoring get events --sort-by=.lastTimestamp
+kubectl -n monitoring get pvc
+kubectl -n default describe svc demo-api
+kubectl -n default get pods -l app=demo-api
+kubectl -n monitoring get prometheusrule
+```
+
+Target မပေါ်ရင် Service Selector → EndpointSlice → ServiceMonitor Label → Prometheus Selector → NetworkPolicy အစဉ်လိုက် စစ်ပါ။ Pod Pending ဆို Event ထဲ Scheduling/Storage အကြောင်းရင်းကို ဖတ်ပါ။
+
 ကိုးကားရန်: https://prometheus-operator.dev/docs/developer/getting-started/ · https://github.com/prometheus-community/helm-charts
+

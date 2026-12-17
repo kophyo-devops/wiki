@@ -1,0 +1,17 @@
+# Merge selected jobs into scrape_configs; replace example IPs.
+- job_name: app
+  static_configs:
+    - targets: ['192.0.2.20:4000']
+- job_name: nextjs
+  metrics_path: /api/metrics
+  static_configs:
+    - targets: ['192.0.2.20:3000']
+- job_name: postgresql
+  static_configs:
+    - targets: ['192.0.2.30:9187']
+- job_name: redis
+  static_configs:
+    - targets: ['192.0.2.20:9121']
+- job_name: nginx
+  static_configs:
+    - targets: ['192.0.2.20:9113']

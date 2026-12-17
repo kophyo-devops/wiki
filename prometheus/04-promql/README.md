@@ -2,6 +2,8 @@
 
 [မာတိကာသို့](../README.md)
 
+<img src="../assets/promql-rate.svg" alt="promql rate" width="960" />
+
 ## 1. Query အခြေခံ
 
 up က Instant Vector ဖြစ်ပြီး အချိန်တစ်ခုမှာ ရှိတဲ့ Value တွေကို ပြပါတယ်။ up[5m] က Range Vector ဖြစ်လို့ ငါးမိနစ်အတွင်း Sample တွေကို ရွေးပေးပါတယ်။ 100 က Scalar ပါ။
@@ -65,4 +67,51 @@ Histogram က Bucket တွေကို အခြေခံပြီး Quantile 
 - /api/v1/status/tsdb မှာ Cardinality ကြည့်ပါ။
 - Target ကို Discovery ကနေ ဖယ်လိုက်တဲ့အခါ absent() နဲ့ up==0 ကွာခြားပုံ စမ်းပါ။
 
+## 8. Range Query နဲ့ API
+
+Graph မှာ အချိန်အလိုက် Query ရလဒ်ကြည့်တာကို Range Query လို့ခေါ်ပါတယ်။ Instant Query က အချိန်တစ်ခုသာ ပြန်ပါတယ်။
+```bash
+curl -fsSG http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=sum(up)'
+END=$(date +%s)
+START=$((END-3600))
+curl -fsSG http://127.0.0.1:9090/api/v1/query_range --data-urlencode 'query=up' --data-urlencode "start=$START" --data-urlencode "end=$END" --data-urlencode 'step=30s'
+```
+
+step သေးလွန်းရင် Query ပိုကုန်ပြီး မူရင်း Scrape Interval ထက် ပိုအသေးစိတ် Data ရလာတာ မဟုတ်ပါဘူး။
+
+## 9. လက်တွေ့ အသုံးချနိုင်တဲ့ Query များ
+
+```promql
+# 24h အတွင်း Scrape အောင်မြင်ခဲ့တဲ့ sample အချိုး
+100 * avg_over_time(up{job="linux"}[24h])
+
+# 1h အတွင်း CPU Load အမြင့်ဆုံး
+max_over_time(node_load1[1h])
+
+# Network traffic: Mbps
+rate(node_network_transmit_bytes_total{device!="lo"}[5m]) * 8 / 1000000
+
+# 4h အကြာ Disk Free Space ခန့်မှန်းခြင်း
+predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 4*3600)
+
+# Classic histogram mean latency
+sum(rate(http_request_duration_seconds_sum[5m])) /
+sum(rate(http_request_duration_seconds_count[5m]))
+```
+
+avg_over_time(up) က Scrape Sample ရှိတဲ့ အချိန်တွေကိုသာ အခြေခံတာမို့ Business SLA တိုက်ရိုက် မဟုတ်ပါဘူး။ Monitoring Server ရပ်သွားတဲ့ Gap ကိုပါ သီးခြားတွက်ပါ။ predict_linear() က Trend ဆက်တူနေမယ်လို့ ယူဆတဲ့ ခန့်မှန်းချက်သာ ဖြစ်ပါတယ်။
+
+## 10. Recording Rule စမ်းသပ်ခြင်း
+
+```bash
+sudo install -m 0644 recording.yml /etc/prometheus/rules/recording.yml
+sudo /opt/prometheus/current/promtool check rules /etc/prometheus/rules/recording.yml
+sudo /opt/prometheus/current/promtool check config /etc/prometheus/prometheus.yml
+sudo systemctl reload prometheus
+curl -fsSG http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=instance:node_cpu_usage:ratio5m'
+```
+
+Rule Evaluation Interval တစ်ကြိမ်ကျော်မှ Metric အသစ် ပေါ်နိုင်ပါတယ်။ အဟောင်း Query နဲ့ အသစ် Query ကို တူညီတဲ့ အချိန်အပိုင်းအခြားမှာ နှိုင်းပါ။
+
 ကိုးကားရန်: https://prometheus.io/docs/prometheus/latest/querying/basics/ · https://prometheus.io/docs/prometheus/latest/querying/functions/
+

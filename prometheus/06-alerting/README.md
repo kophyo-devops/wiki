@@ -2,6 +2,8 @@
 
 [မာတိကာသို့](../README.md)
 
+<img src="../assets/alert-flow.svg" alt="alert flow" width="960" />
+
 ## 1. Alert ဘယ်လိုအလုပ်လုပ်သလဲ
 
 Prometheus က Alert Rule ကို စစ်ပါတယ်။ Condition ပြည့်လာရင် Pending ဖြစ်ပြီး for မှာ သတ်မှတ်ထားတဲ့ အချိန်အထိ ဆက်ပြည့်နေရင် Firing ဖြစ်ပါတယ်။ Condition ပြန်မပြည့်တော့ရင် Resolved Notification ပို့နိုင်ပါတယ်။ keep_firing_for သတ်မှတ်ထားရင် အဲဒီအချိန်ကိုလည်း ထည့်တွက်ရပါတယ်။
@@ -67,4 +69,39 @@ Alert ရရင် အရင်ဆုံး Target၊ Dashboard နဲ့ ထိ
 
 Monitoring System တစ်ခုလုံး Down ရင် Notification မရနိုင်တာကြောင့် သီးခြား Heartbeat Monitoring လည်း ထားသင့်ပါတယ်။
 
+## 6. Email Receiver ပါ ထည့်ခြင်း
+
+[alertmanager-email.example.yml](./alertmanager-email.example.yml) ကို SMTP Host၊ Username၊ Password File နဲ့ Receiver Email အစားထိုးပြီး သုံးနိုင်ပါတယ်။ Telegram နဲ့ Email နှစ်ခုလုံး သုံးချင်ရင် Receiver တစ်ခုထဲ telegram_configs နဲ့ email_configs နှစ်ခုလုံး ထည့်နိုင်ပါတယ်။ Severity အလိုက် သီးခြား Receiver ရွေးချင်ရင် Route Tree ရေးပါ။
+
+Secret File ကို Root က ဖန်တီးပြီး Alertmanager Service Account/Group က ဖတ်နိုင်အောင် 0640 သို့မဟုတ် Owner-only 0400 Permission သတ်မှတ်ပါ။ Token ကို Command History ထဲ တန်းရိုက်မထည့်ပါနဲ့။
+
+## 7. Alertmanager UI နဲ့ API စစ်ဆေးခြင်း
+
+```bash
+curl -fsS http://127.0.0.1:9093/-/ready
+curl -fsS http://127.0.0.1:9093/api/v2/status
+curl -fsS http://127.0.0.1:9093/api/v2/alerts
+curl -fsS http://127.0.0.1:9090/api/v1/alerts
+```
+
+Prometheus မှာ Firing ဖြစ်ပြီး Telegram မရရင် Alertmanager /api/v2/alerts ထဲ ရောက်သလား အရင်စစ်ပါ။ ရောက်ပြီးသားဆို Route၊ Silence၊ Inhibition၊ SMTP/Telegram Connectivity နဲ့ Service Log စစ်ပါ။
+
+## 8. Test Alert ကို အစအဆုံး စမ်းခြင်း
+
+Lab အတွက် [test-alert.yml](./test-alert.yml) ကို Rules Folder မှာ ခဏထည့်ပါ။
+```bash
+sudo install -m 0644 test-alert.yml /etc/prometheus/rules/test-alert.yml
+sudo /opt/prometheus/current/promtool check rules /etc/prometheus/rules/test-alert.yml
+sudo systemctl reload prometheus
+```
+
+Notification အောင်မြင်တာ စစ်ပြီး ဖိုင်ကို ပြန်ဖယ်ပါ။
+```bash
+sudo rm /etc/prometheus/rules/test-alert.yml
+sudo systemctl reload prometheus
+```
+
+Rule ပြောင်းပြီး Alertmanager grouping interval ကြောင့် Notification ခဏနောက်ကျနိုင်ပါတယ်။ Production မှာ Test Receiver သီးခြားသုံးပါ။
+
 ကိုးကားရန်: https://prometheus.io/docs/alerting/latest/configuration/ · https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+

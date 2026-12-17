@@ -1,0 +1,10 @@
+groups:
+  - name: lab-test
+    rules:
+      - alert: LabNotificationTest
+        expr: vector(1)
+        for: 1m
+        labels:
+          severity: info
+        annotations:
+          summary: "Lab notification test; remove rule after verification"
