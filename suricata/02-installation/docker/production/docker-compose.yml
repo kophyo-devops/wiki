@@ -1,0 +1,65 @@
+name: suricata-production
+
+services:
+  sensor:
+    image: ${SURICATA_IMAGE:?Set approved image digest in .env}
+    network_mode: host
+    user: "0:0"
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+      - SYS_NICE
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /run/suricata:mode=0750
+      - /tmp:mode=1777
+    command:
+      - "-c"
+      - /etc/suricata/suricata.yaml
+      - "--af-packet=${CAPTURE_IFACE:?Set the dedicated monitor NIC}"
+      - "--init-errors-fatal"
+      - "-S"
+      - /rules/suricata.rules
+      - "-l"
+      - /var/log/suricata
+      - "--set"
+      - unix-command.enabled=yes
+      - "--set"
+      - unix-command.filename=/run/suricata/suricata-command.socket
+    volumes:
+      - type: bind
+        source: ./config
+        target: /etc/suricata
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./rules
+        target: /rules
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./logs
+        target: /var/log/suricata
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "suricatasc", "-c", "uptime", "/run/suricata/suricata-command.socket"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    restart: unless-stopped
+    stop_grace_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Set limits only after measuring rule memory and traffic capacity.
+    # Host networking exposes the Linux host namespace; use a dedicated VM.
