@@ -9,6 +9,7 @@
 - [Prerequisites & Installation](#installation)
 - [Package Notes](#package-notes)
 - [Service Validation](#validation)
+- [Docker Compose — Lab / UAT / Production](./docker/README.md)
 - [Docker on Linux](#docker-linux)
 - [Docker Desktop on Windows](#docker-desktop-windows)
 - [Windows Native](#windows-native)
@@ -49,6 +50,8 @@ sudo systemctl status suricata --no-pager
 sudo journalctl -u suricata -n 50 --no-pager
 ```
 
+
+> **Enterprise Docker Compose:** Lab (Windows Docker Desktop / Linux), UAT နဲ့ Production (dedicated Linux VM) အတွက် [သီးသန့် deployment runbook နှင့် docker-compose.yml ဖိုင်များ](./docker/README.md) ကို အသုံးပြုပါ။ အောက်က နမူနာတွေက အခြေခံ installation အတွက် ဖြစ်ပါတယ်။
 
 <a name="docker-linux"></a>
 
