@@ -50,6 +50,8 @@ Production တင်မယ့် config အပြည့်အစုံနဲ့ 
 
 ## Lab, UAT & Production Gates
 
+Web Dashboard ပါဝင်သော NDR stack အတွက် [Clear NDR Community production runbook](../07-siem-integration/clear-ndr/production/README.md) ကို ကြည့်ပါ။ Community edition ကို commercial Enterprise support အစားထိုးလို့ မယူဆပါနှင့်။
+
 Docker deployment အတွက် [Lab / UAT / Production Docker Compose runbook](../02-installation/docker/README.md) နှင့် [Production docker-compose.yml](../02-installation/docker/production/docker-compose.yml) ကို အသုံးပြုပါ။ Image digest promotion၊ ruleset validation၊ rollback နှင့် log retention အဆင့်တွေကို သီးသန့် ထည့်ထားပါတယ်။
 
 | Environment | Goal | Exit criteria |
