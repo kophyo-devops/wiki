@@ -1,21 +1,94 @@
-# Phase 08 — Kubernetes monitoring
+# Phase 08 — Kubernetes Monitoring
 
-[Learning index](../README.md)
+[မာတိကာသို့](../README.md)
 
-## Components
-Operator reconciles Prometheus, Alertmanager and monitoring CRDs; node exporter supplies OS metrics; kubelet/cAdvisor supplies container metrics; kube-state-metrics exposes object state; Metrics Server is separate and serves resource metrics for kubectl top/HPA. ServiceMonitor selects Services, PodMonitor selects Pods, PrometheusRule supplies rules.
+## 1. Kubernetes မှာ ဘာကွာသလဲ
 
-## Deployment
-Check kubectl config current-context, get nodes, storageclass, helm version. Use lab cluster only. Add repo helm repo add prometheus-community https://prometheus-community.github.io/helm-charts; helm repo update; helm search repo prometheus-community/kube-prometheus-stack --versions. Pin a chart version compatible with cluster; inspect helm show values and CRD upgrade instructions. helm upgrade --install monitoring prometheus-community/kube-prometheus-stack -n monitoring --create-namespace --version "$CHART_VERSION" -f values.yaml. Check pods, PVCs, services and CRs. If PVC Pending check StorageClass and provisioner. Use port-forward service names discovered with kubectl get svc -n monitoring; never expose admin UI unauthenticated.
+Pod IP တွေက Restart နဲ့ Scaling ကြောင့် ပြောင်းနိုင်ပါတယ်။ Static Target List ကို အမြဲလိုက်ပြင်မယ့်အစား Service Discovery သုံးရပါတယ်။
 
-## Discovery
-Companion service-monitor.yaml assumes existing app Pods labeled app=demo-api in default namespace and port 4000. Apply only after verifying deployment and namespace. Service selector matches pod labels; ServiceMonitor selector matches Service metadata labels; endpoint port matches Service port NAME. Prometheus selector and namespace selector must select the ServiceMonitor (release=monitoring is chart-specific). Inspect Prometheus CR, targets and operator logs if missing.
+| Component | လုပ်ပေးတဲ့အရာ |
+| --- | --- |
+| Prometheus Operator | Prometheus၊ Alertmanager နဲ့ Monitoring CRD တွေ စီမံပေးသည် |
+| Node Exporter | Node ရဲ့ OS Metrics ထုတ်ပေးသည် |
+| kubelet / cAdvisor | Container Resource Metrics ထုတ်ပေးသည် |
+| kube-state-metrics | Kubernetes Object အခြေအနေကို ထုတ်ပေးသည် |
+| ServiceMonitor | Service အလိုက် Scrape Target ရှာပေးသည် |
+| PodMonitor | Pod အလိုက် Scrape Target ရှာပေးသည် |
+| PrometheusRule | Alerting / Recording Rules သတ်မှတ်သည် |
 
-## Queries
-CPU cores: sum by(namespace,pod)(rate(container_cpu_usage_seconds_total{container!="",container!="POD"}[5m])). Memory MiB: sum by(namespace,pod)(container_memory_working_set_bytes{container!="",container!="POD"})/1024/1024. Restarts: sum by(namespace,pod)(increase(kube_pod_container_status_restarts_total[1h])). Pending: sum by(namespace)(kube_pod_status_phase{phase="Pending"}==1). PVC usage: 100*kubelet_volume_stats_used_bytes/kubelet_volume_stats_capacity_bytes. Check duplicate scrapes and label matching.
+Metrics Server က kubectl top နဲ့ HPA Resource Metrics အတွက် ဖြစ်ပါတယ်။ Prometheus နဲ့ အလုပ်တူတာ မဟုတ်ပါဘူး။
 
-## Rules and autoscaling
-Apply companion prometheus-rule.yaml; validate selection and alerts. KEDA or Prometheus Adapter can expose custom metrics to scaling controllers. Prometheus alone does not scale pods. Set max replicas, cooldown, CPU/memory requests and load test to prevent runaway scaling. For HPA resource metrics install Metrics Server separately.
+## 2. Helm နဲ့ တင်ခြင်း
 
-## Production
-Use dedicated namespace, RBAC, NetworkPolicies, storage retention, persistent volumes, anti-affinity, resource sizing, secret management and GitOps. Review chart default alerts and disable only with documented reason. Plan CRD upgrades separately; helm rollback does not necessarily revert CRDs. Test node drain and monitor failure recovery. Reference: https://prometheus-operator.dev/docs/developer/getting-started/ · https://github.com/prometheus-community/helm-charts
+Lab Cluster မှာ ရှိနေကြောင်း Context စစ်ပြီးမှ ဆက်လုပ်ပါ။
+
+```bash
+kubectl config current-context
+kubectl get nodes
+kubectl get storageclass
+helm version
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm search repo prometheus-community/kube-prometheus-stack --versions
+```
+
+Cluster နဲ့ ကိုက်ညီတဲ့ Chart Version ရွေးပါ။ helm show values နဲ့ CRD Upgrade Instructions စစ်ပါ။ [values.yaml](./values.yaml) ထဲက PVC Size၊ StorageClass နဲ့ Resource Request တွေကို လိုအပ်သလို ပြင်ပါ။
+
+```bash
+read -rp 'Chart version: ' CHART_VERSION
+helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
+  -n monitoring --create-namespace --version "$CHART_VERSION" -f values.yaml
+kubectl get pods,pvc,svc -n monitoring
+kubectl get prometheus,alertmanager -n monitoring
+```
+
+PVC Pending ဆို StorageClass နဲ့ Provisioner ကို စစ်ပါ။ Service Name ကို kubectl get svc -n monitoring နဲ့ ရှာပြီး Port Forward လုပ်ပါ။ Grafana နဲ့ Prometheus ကို Authentication မရှိဘဲ Public မဖွင့်ပါနဲ့။
+
+## 3. ServiceMonitor
+
+[service-monitor.yaml](./service-monitor.yaml) က default Namespace မှာ app=demo-api Label နဲ့ Port 4000 ရှိတဲ့ Application Pod ကို နမူနာထားပါတယ်။ Deployment ရှိပြီးသားဖြစ်ကြောင်း စစ်ပြီးမှ Apply လုပ်ပါ။
+
+```bash
+kubectl apply -f service-monitor.yaml
+kubectl get servicemonitor -A
+```
+
+Service Selector က Pod Label ကို ရွေးပါတယ်။ ServiceMonitor Selector က Service Label ကို ရွေးပါတယ်။ endpoints.port က Service Port ရဲ့ Name ဖြစ်ပြီး Port Number မဟုတ်ပါဘူး။ Prometheus CR ထဲက serviceMonitorSelector နဲ့ namespace selector က ဒီ ServiceMonitor ကို ရွေးနိုင်ဖို့ လိုပါတယ်။ release=monitoring Label က Chart Configuration ပေါ် မူတည်ပါတယ်။
+
+PodMonitor ဆို Service မရှိလည်း Pod နဲ့ Named Container Port ကို တိုက်ရိုက် ရွေးနိုင်ပါတယ်။
+
+## 4. အသုံးများတဲ့ Query
+
+```promql
+sum by(namespace,pod)(rate(container_cpu_usage_seconds_total{container!="",container!="POD"}[5m]))
+```
+
+ဒါက Pod အလိုက် CPU Cores အသုံးပြုမှုပါ။
+
+```promql
+sum by(namespace,pod)(container_memory_working_set_bytes{container!="",container!="POD"})/1024/1024
+sum by(namespace,pod)(increase(kube_pod_container_status_restarts_total[1h]))
+sum by(namespace)(kube_pod_status_phase{phase="Pending"}==1)
+100*kubelet_volume_stats_used_bytes/kubelet_volume_stats_capacity_bytes
+```
+
+အစဉ်လိုက် Memory MiB၊ Restart Count၊ Pending Pods နဲ့ PVC Usage ကို ပြပါတယ်။ Duplicate Scrape ဖြစ်နေလား၊ Label Matching မှန်လား စစ်ပါ။
+
+## 5. Alert နဲ့ Autoscaling
+
+[prometheus-rule.yaml](./prometheus-rule.yaml) ကို Apply လုပ်ပြီး Prometheus Rule Selection မှန်မမှန် စစ်ပါ။
+
+```bash
+kubectl apply -f prometheus-rule.yaml
+kubectl get prometheusrule -n monitoring
+```
+
+Custom Metrics အခြေခံ Scaling လုပ်ချင်ရင် KEDA သို့မဟုတ် Prometheus Adapter သုံးနိုင်ပါတယ်။ Prometheus တင်ထားရုံနဲ့ Pod အလိုအလျောက် မတိုးပါဘူး။ Max Replicas၊ Cooldown၊ CPU/RAM Request နဲ့ Load Test ကို သေချာ သတ်မှတ်ပါ။
+
+## 6. Production အတွက် ပြင်ဆင်ခြင်း
+
+Dedicated Namespace၊ RBAC၊ NetworkPolicy၊ Persistent Volume၊ Anti-affinity၊ Resource Sizing နဲ့ Secret Management ထည့်ပါ။ Helm Values နဲ့ Custom Resources ကို GitOps နဲ့ စီမံနိုင်ပါတယ်။ Default Alert တွေကို အကြောင်းပြချက်မရှိဘဲ မပိတ်ပါနဲ့။ Helm Rollback လုပ်တာနဲ့ CRD အဟောင်း ပြန်ရမယ်လို့ မယူဆပါနဲ့။
+
+Lab မှာ Application Replica တိုးတာ၊ Node Drain လုပ်တာ၊ Monitoring Pod Restart ဖြစ်တာကို စမ်းပြီး Metrics Collection ပြန်ရမရ စစ်ပါ။
+
+ကိုးကားရန်: https://prometheus-operator.dev/docs/developer/getting-started/ · https://github.com/prometheus-community/helm-charts

@@ -1,10 +1,10 @@
-# Phase 01 — Fundamentals
+# Phase 01 — Prometheus အခြေခံ
 
-[Learning index](../README.md)
+[မာတိကာသို့](../README.md)
 
-## Architecture and data model
+## 1. Prometheus ဘာလုပ်ပေးသလဲ
 
-Prometheus သည် pull-based metrics collector, local TSDB, PromQL engine နှင့် rule evaluator ဖြစ်သည်။ Exporter က system data ကို HTTP exposition format ပြောင်းပေးသည်။ Grafana က query လုပ်ပြီး Alertmanager က notification routing လုပ်သည်။
+Server တစ်လုံး CPU တက်နေတာ၊ API Response Time ကြာနေတာ၊ Database Connection များနေတာကို အချိန်နဲ့အမျှ စောင့်ကြည့်နိုင်ဖို့ Prometheus ကို သုံးပါတယ်။ Target တွေဆီက Metrics ကို HTTP နဲ့ သွားယူပြီး TSDB ထဲမှာ သိမ်းထားပါတယ်။ ဒီအချက်အလက်တွေကို PromQL နဲ့ ပြန်ရှာနိုင်သလို Alert Rule သတ်မှတ်ပြီး Notification ပို့လို့လည်း ရပါတယ်။
 
 ```mermaid
 flowchart LR
@@ -16,25 +16,45 @@ flowchart LR
  M --> N[Operations team]
 ```
 
-Metric name + complete label set = one time series. Sample = timestamp + value. Changing label values creates new series; avoid user IDs, email, raw URLs and request IDs. Use seconds, bytes and ratios as base units. A counter increases until reset; gauge rises or falls; classic histogram stores cumulative bucket counters, sum and count; summary calculates client-side quantiles which cannot be averaged across instances. Native histograms have a different representation; check client and server compatibility.
+Exporter က OS၊ Database သို့မဟုတ် Network Device က အချက်အလက်တွေကို Prometheus ဖတ်နိုင်တဲ့ Metrics Format အဖြစ် ပြောင်းပေးတာပါ။ Grafana က သိမ်းထားတဲ့ Metrics တွေကို Dashboard မှာ ပြပေးပြီး Alertmanager က Alert တွေကို သက်ဆိုင်ရာ Team ဆီ ပို့ပေးပါတယ်။
 
-| Metric | Type | Example query |
-|---|---|---|
-| http_requests_total | Counter | rate(http_requests_total[5m]) |
-| node_memory_MemAvailable_bytes | Gauge | node_memory_MemAvailable_bytes |
-| http_request_duration_seconds | Histogram | histogram_quantile(0.95, sum by(le)(rate(http_request_duration_seconds_bucket[5m]))) |
+## 2. Metrics နဲ့ Time Series
 
-Scrape interval is sampling frequency; evaluation interval is rule execution frequency; timeout must not exceed scrape interval. A failed scrape produces up=0, not a guarantee that a server is powered off. Missing series is not equivalent to zero. Pushgateway is for selected short-lived service-level batch jobs; it does not automatically expire metrics when the producer exits.
+```text
+http_requests_total{method="GET",status="200"} 15000
+```
 
-## Capacity exercise
-100 targets × 1,000 series / 15 seconds ≈ 6,667 samples/s. Double the replicas and ingestion roughly doubles. Cardinality, churn and query complexity matter more than host count alone.
+ဒီဥပမာမှာ http_requests_total က Metric Name၊ method နဲ့ status က Labels၊ 15000 က Value ပါ။ Metric Name နဲ့ Label အစုတစ်ခုဟာ Time Series တစ်ခု ဖြစ်ပါတယ်။ Timestamp နဲ့ Value တစ်တွဲကို Sample လို့ခေါ်ပါတယ်။
 
-## Lab
-After Phase 02, inspect /metrics and /targets. Compare up, scrape_duration_seconds, scrape_samples_scraped and prometheus_tsdb_head_series. Stop a lab exporter, observe failed scrape and restore. Explain why logs and traces are separate signals. Record screenshots and query output.
+Label တစ်ခုရဲ့ Value ပြောင်းသွားရင် Time Series အသစ် ဖြစ်လာပါတယ်။ user_id၊ email၊ request_id၊ raw URL တို့ကို Label အနေနဲ့ မသုံးသင့်ပါဘူး။ Series အရေအတွက် အဆမတန်များလာပြီး RAM နဲ့ Disk ပိုသုံးလာနိုင်ပါတယ်။ Unit တွေကို seconds၊ bytes၊ ratio စတဲ့ အခြေခံ Unit နဲ့ ထားပါ။
 
-## Acceptance
-- Explain pull vs push, counter resets, label cardinality and missing data.
-- Identify the four classic metric types and choose the correct query.
-- Explain RED, USE and golden signals: rate/errors/duration; utilization/saturation/errors; latency/traffic/errors/saturation.
+## 3. Metric Types
 
-References: https://prometheus.io/docs/introduction/overview/ · https://prometheus.io/docs/concepts/metric_types/
+| အမျိုးအစား | အလုပ်လုပ်ပုံ | ဥပမာ |
+| --- | --- | --- |
+| Counter | တိုးသွားပြီး Process Restart မှာ Reset ဖြစ်နိုင်သည် | http_requests_total |
+| Gauge | တိုးနိုင်သလို လျော့လည်းနိုင်သည် | node_memory_MemAvailable_bytes |
+| Histogram | တိုင်းတာချက်တွေကို Bucket အလိုက် စုထားသည် | http_request_duration_seconds |
+| Summary | Client ဘက်မှာ Quantile တွက်ထားသည် | Request Duration |
+
+Counter ကို rate() နဲ့ တစ်စက္ကန့်အတွင်း တိုးနှုန်းတွက်နိုင်ပါတယ်။ Classic Histogram မှာ cumulative bucket၊ sum၊ count ပါပြီး Instance အများအပြားကို စုပြီး P95 တွက်လို့ရပါတယ်။ Summary မှာ တွက်ထားတဲ့ Quantile တွေကို အဲဒီလို ပျမ်းမျှယူလို့ မရပါဘူး။ Native Histogram အသုံးပြုရင် Client Library နဲ့ Prometheus Version ကိုက်ညီမှုကို စစ်ပါ။
+
+## 4. Scrape Interval
+
+Scrape Interval က Metrics ဘယ်နှစက္ကန့်တစ်ကြိမ် ယူမလဲဆိုတာပါ။ Evaluation Interval က Rule ဘယ်နှစက္ကန့်တစ်ကြိမ် စစ်မလဲဆိုတာ ဖြစ်ပါတယ်။ Scrape Timeout ဟာ Scrape Interval ထက် မကျော်ရပါဘူး။
+
+up=0 ဆိုတာ Scrape မအောင်မြင်တာပါ။ Server မီးပိတ်သွားပြီလို့ တန်းမဆုံးဖြတ်သင့်ပါဘူး။ Firewall၊ TLS၊ DNS သို့မဟုတ် Exporter ပြဿနာလည်း ဖြစ်နိုင်ပါတယ်။ Metric မရှိတော့တာနဲ့ Value သုညဖြစ်တာလည်း မတူပါဘူး။
+
+Pushgateway ကို အချိန်တိုအတွင်း ပြီးဆုံးသွားတဲ့ Batch Job အချို့အတွက် သုံးနိုင်ပါတယ်။ Job ပြီးတာနဲ့ Metrics အလိုအလျောက် ပျောက်သွားတာ မဟုတ်လို့ Lifecycle ကို ကိုယ်တိုင်စီမံရပါတယ်။
+
+## 5. ပမာဏခန့်မှန်းခြင်း
+
+Target 100၊ Target တစ်ခုမှာ Series 1,000 ရှိပြီး 15 seconds တစ်ကြိမ် Scrape လုပ်ရင် 100 × 1,000 ÷ 15 = တစ်စက္ကန့်လျှင် Sample 6,667 ခန့် ရပါမယ်။ HA Replica နှစ်လုံးဆို စုစုပေါင်း Ingestion နှစ်ဆနီးပါး ဖြစ်ပါတယ်။
+
+## 6. လက်တွေ့စမ်းရန်
+
+Phase 02 ပြီးတဲ့အခါ /metrics နဲ့ /targets ကို ကြည့်ပါ။ up၊ scrape_duration_seconds၊ scrape_samples_scraped၊ prometheus_tsdb_head_series တို့ကို Query လုပ်ပါ။ Lab Exporter ကို ခဏရပ်ပြီး Scrape မအောင်မြင်တာနဲ့ ပြန်တက်လာတာကို မှတ်ထားပါ။
+
+RED (Rate, Errors, Duration) ကို Application မှာ၊ USE (Utilization, Saturation, Errors) ကို Infrastructure မှာ သုံးလေ့ရှိပါတယ်။ Metrics နဲ့ မသိနိုင်တဲ့ Error အသေးစိတ်ကို Logs၊ Service တစ်ခုကနေ တစ်ခုဆီ ကြာချိန်ကို Traces နဲ့ ဆက်စစ်နိုင်ပါတယ်။
+
+ကိုးကားရန်: https://prometheus.io/docs/introduction/overview/ · https://prometheus.io/docs/concepts/metric_types/

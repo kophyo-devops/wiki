@@ -1,12 +1,25 @@
-# Phase 02 — Installation and configuration
+# Phase 02 — Installation နှင့် Configuration
 
-[Learning index](../README.md)
+[မာတိကာသို့](../README.md)
 
-## VM lab
-Ubuntu 24.04 LTS amd64 reference; Ubuntu 26.04 may be used after package compatibility checks. Use isolated lab addresses: MON 192.0.2.10, APP 192.0.2.20, DB 192.0.2.30 (documentation addresses; replace with real lab IPs). MON 4 vCPU/8 GiB/60 GiB; APP and DB 2 vCPU/4 GiB each. Use NTP, DNS, SSH and firewall before deployment.
+## 1. Lab အတွက် VM ပြင်ဆင်ခြင်း
 
-## Native binary
-Choose supported release from https://prometheus.io/download/ and verify official SHA256 before extraction. Do not use an unpinned latest URL. Run on MON:
+Ubuntu 24.04 LTS amd64 ကို အခြေခံထားပါတယ်။ Ubuntu 26.04 LTS သုံးရင် Package နဲ့ Software Compatibility ကို အရင်စစ်ပါ။
+
+| VM | နမူနာ IP | vCPU | RAM |
+| --- | --- | ---: | ---: |
+| MON | 192.0.2.10 | 4 | 8 GiB |
+| APP | 192.0.2.20 | 2 | 4 GiB |
+| DB | 192.0.2.30 | 2 | 4 GiB |
+
+MON အတွက် Disk 60 GiB ခန့် စတင်သတ်မှတ်နိုင်ပါတယ်။ ဒီ IP တွေကို ကိုယ့် Lab IP နဲ့ အစားထိုးပါ။ NTP၊ DNS၊ SSH နဲ့ Firewall ကို အရင်စစ်ထားပါ။
+
+## 2. Official Binary နဲ့ Install လုပ်ခြင်း
+
+APT Repository အသစ်မထည့်ဘဲ Binary ကို တိုက်ရိုက်ချတဲ့နည်းပါ။ Version အဟောင်းနဲ့ အသစ်ကို သီးခြားသိမ်းပြီး Symlink ပြောင်းနိုင်လို့ Upgrade လုပ်ရတာ အဆင်ပြေပါတယ်။
+
+[Official Download](https://prometheus.io/download/) မှာ သုံးမယ့် Version ရွေးပါ။ ဒီ Folder ထဲက prometheus.yml နဲ့ prometheus.service ကို /tmp ထဲ အရင်ကူးထားပါ။ အောက်ပါ Command တွေကို MON မှာ Run ပါ။
+
 ```bash
 sudo apt update
 sudo apt install -y curl wget ca-certificates tar
@@ -15,7 +28,11 @@ read -rp 'Version (without v): ' V
 cd /tmp
 wget "https://github.com/prometheus/prometheus/releases/download/v${V}/prometheus-${V}.linux-amd64.tar.gz"
 sha256sum "prometheus-${V}.linux-amd64.tar.gz"
-# Compare with official checksum before continuing
+```
+
+Official Checksum နဲ့ တိုက်စစ်ပြီး ကိုက်ညီမှ ဆက်လုပ်ပါ။ amd64 မဟုတ်ရင် Architecture အလိုက် Archive ပြောင်းယူရပါမယ်။
+
+```bash
 tar xzf "prometheus-${V}.linux-amd64.tar.gz"
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin prometheus
 sudo install -d /opt/prometheus /etc/prometheus/rules
@@ -29,15 +46,46 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now prometheus
 curl -fsS http://127.0.0.1:9090/-/ready
 ```
-Copy the companion files from this directory to /tmp before the install commands. For remote UI use SSH forwarding: ssh -L 9090:127.0.0.1:9090 user@MON_IP. Native binds loopback by default. For same host Grafana use localhost.
 
-## Docker alternative
-Install Docker per repository guide; choose verified image tags in .env (see compose.yaml). Run docker compose config, pull, up -d, ps, logs. Do not run native and Compose on the same port. Compose uses named volumes; do not run down -v unless intentionally destroying lab data. Grafana uses http://prometheus:9090. External exporters use actual reachable IPs; localhost inside container means that container.
+Service Account ရှိပြီးသားဆို useradd ကို ထပ်မလုပ်ပါနဲ့။ Service က 127.0.0.1:9090 မှာပဲ Listen လုပ်ထားပါတယ်။ ကိုယ့်စက်ကနေ ကြည့်ချင်ရင် SSH Tunnel သုံးပါ။
 
-## Upgrade / rollback
-Back up config and consistent TSDB snapshot; read release notes and storage compatibility. Install new version alongside old, validate configuration with new promtool, switch symlink, restart, check readiness and targets. Rollback binary only if storage format is compatible; otherwise restore tested snapshot. Never delete WAL as first troubleshooting step.
+```bash
+ssh -L 9090:127.0.0.1:9090 user@MON_IP
+```
 
-## Diagnostics
-systemctl status prometheus; journalctl -u prometheus -n 100; ss -lntp; df -h; curl /-/healthy and /-/ready. If permission denied check service user and parent paths. If bind fails check port conflict. If target fails inspect /targets and curl from same network namespace. Record versions, SHA256, service status and query up.
+Browser မှာ http://localhost:9090 ဖွင့်ပြီး up လို့ Query ရေးကြည့်ပါ။ 
 
-Reference: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+## 3. Docker Compose နဲ့ Install လုပ်ခြင်း
+
+Native Installation အစား Docker သုံးချင်ရင် [compose.yaml](./compose.yaml) ကို သုံးနိုင်ပါတယ်။ .env ဖိုင်မှာ PROMETHEUS_VERSION နဲ့ GRAFANA_VERSION ကို Official Image Tag အတိုင်း သတ်မှတ်ပါ။
+
+```bash
+docker compose config
+docker compose pull
+docker compose up -d
+docker compose ps
+docker compose logs -f prometheus
+```
+
+Native နဲ့ Compose ကို Port တူတူနဲ့ တစ်ပြိုင်နက် မဖွင့်ပါနဲ့။ Grafana က Prometheus ကို http://prometheus:9090 နဲ့ ခေါ်ရပါမယ်။ Container ထဲက localhost ဟာ အဲဒီ Container ကိုယ်တိုင်ကိုသာ ဆိုလိုတာပါ။ Data ဖျက်ဖို့ ရည်ရွယ်ချက်မရှိရင် docker compose down -v မသုံးပါနဲ့။
+
+## 4. Upgrade နဲ့ Rollback
+
+Configuration နဲ့ TSDB Snapshot ကို အရင် Backup ယူပါ။ Release Notes မှာ Storage Format Compatibility စစ်ပြီး Binary အသစ်ကို Folder သီးသန့်နဲ့ ထည့်ပါ။ promtool အသစ်နဲ့ Configuration စစ်ပြီးမှ Symlink ပြောင်း၊ Service Restart လုပ်ပါ။ Readiness၊ Target Status နဲ့ Query ကို စစ်ပါ။
+
+Rollback လုပ်ရင် Storage Format ကိုက်ညီမှ Binary အဟောင်းကို ပြန်သုံးပါ။ မကိုက်ညီရင် စမ်းသပ်ပြီးသား Backup ကနေ Restore လုပ်ပါ။ ပြဿနာတက်တိုင်း WAL ကို အရင်ဖျက်တာမျိုး မလုပ်သင့်ပါဘူး။
+
+## 5. ပြဿနာစစ်ဆေးရန်
+
+```bash
+sudo systemctl status prometheus
+sudo journalctl -u prometheus -n 100
+sudo ss -lntp
+df -h
+curl -fsS http://127.0.0.1:9090/-/healthy
+curl -fsS http://127.0.0.1:9090/-/ready
+```
+
+Permission Error ဆို Service Account နဲ့ Directory Permission ကို စစ်ပါ။ Port Bind မရရင် Port တူနေသလား ကြည့်ပါ။ Target Down ဆို /targets ထဲက Error ကို ဖတ်ပြီး Prometheus ရှိတဲ့ Network Namespace ကနေ Endpoint ကို ခေါ်စမ်းပါ။
+
+ကိုးကားရန်: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
