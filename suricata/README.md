@@ -4,6 +4,10 @@ Suricata က OISF ရဲ့ open-source network security engine ဖြစ်ပ�
 
 <img src="./assets/architecture.svg" alt="Suricata IDS architecture" width="960" />
 
+<a name="suricata-toc"></a>
+
+## မာတိကာ (Table of Contents)
+
 | အပိုင်း | အကြောင်းအရာ |
 |---|---|
 | [01 — Fundamentals](./01-fundamentals/README.md) | IDS၊ IPS၊ NSM နှင့် traffic visibility |
@@ -12,7 +16,7 @@ Suricata က OISF ရဲ့ open-source network security engine ဖြစ်ပ�
 | [04 — User Guide](./04-user-guide/README.md) | Rules၊ alerts၊ log analysis |
 | [05 — IDS Lab](./05-ids-lab/README.md) | ကိုယ်ပိုင် VM lab မှာ detection စမ်းသပ်ခြင်း |
 | [06 — IPS Lab](./06-ips-lab/README.md) | Inline mode၊ drop rules၊ rollback |
-| [07 — SIEM Integration](./07-siem-integration/README.md) | EVE JSON၊ log forwarding၊ dashboard |
+| [07 — Web Dashboard & SIEM Integration](./07-siem-integration/README.md) | EVE JSON၊ log forwarding၊ dashboard |
 | [08 — Production](./08-production/README.md) | Network placement၊ tuning၊ availability၊ operations |
 | [Final Project](./final-project/README.md) | VM-based deployment နှင့် acceptance test |
 

@@ -1,8 +1,26 @@
 # Final Project — VM-based Network Security Monitoring
 
+← [Phase 08 — Production](../08-production/README.md) · [Suricata မာတိကာ](../README.md#suricata-toc)
+
+<a name="page-toc"></a>
+
+## မာတိကာ (Table of Contents)
+
+- [Project Architecture](#architecture)
+- [Acceptance Test](#acceptance-test)
+- [Next Step](#next-step)
+
+<a name="architecture"></a>
+
+## Project Architecture
+
 Client VM၊ Web Server VM၊ Suricata sensor VM နဲ့ SIEM VM သုံးပြီး passive IDS ကို အစအဆုံး တည်ဆောက်ပါ။ မူလ traffic လမ်းကြောင်းကို မပြောင်းဘဲ mirror ထားပါ။
 
 <img src="../assets/architecture.svg" alt="Final project architecture" width="960" />
+
+<a name="acceptance-test"></a>
+
+## Acceptance Test
 
 Acceptance test:
 
@@ -13,6 +31,12 @@ Acceptance test:
 - [ ] Peak load lab မှာ packet loss ကို မှတ်တမ်းတင်ထားသည်။
 - [ ] Backup၊ rule update၊ restore နှင့် rollback စမ်းပြီးသည်။
 
+<a name="next-step"></a>
+
+## Next Step
+
 IPS ကို ဒုတိယအဆင့် isolated lab မှာသာ စမ်းပြီး သီးသန့် acceptance report ထုတ်ပါ။
 
-[မာတိကာ](../README.md)
+---
+
+[↑ ဒီစာမျက်နှာ မာတိကာ](#page-toc) · ← [Phase 08 — Production](../08-production/README.md) · [Suricata မာတိကာ](../README.md#suricata-toc)

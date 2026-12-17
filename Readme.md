@@ -38,3 +38,7 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 ## Prometheus
 
 - [Prometheus learning and operations handbook — Phase 01–09](./prometheus/README.md)
+
+## Suricata
+
+- [Suricata learning and operations handbook — Phase 01–08 & Final Project](./suricata/README.md)
