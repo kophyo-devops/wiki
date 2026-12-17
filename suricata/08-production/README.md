@@ -1,0 +1,19 @@
+# Phase 08 — Production
+
+Data center မှာ firewall အနောက်ဘက်၊ server VLAN အဝင်အထွက် သို့မဟုတ် core switch ရဲ့ SPAN/TAP မှာ passive IDS စတင်ထားနိုင်ပါတယ်။ North-south နဲ့ east-west visibility ကို သီးခြားတွက်ပါ။
+
+- Throughput၊ packets per second၊ rule count၊ CPU၊ RAM နဲ့ disk writes ကို peak traffic မှာ တိုင်းပါ။
+- EVE JSON stats မှ capture kernel drops ကို စစ်ပါ။ Counter delta နဲ့ packet loss ကို တိုင်းပြီး NIC/CPU capacity ကို ပြန်ညှိပါ။
+- Rule update မတိုင်ခင် config backup၊ staging test၊ approval နဲ့ rollback ပြင်ပါ။
+- IPS သုံးမယ်ဆိုရင် bypass/fail-open သို့မဟုတ် fail-closed policy၊ HA topology၊ maintenance window နဲ့ outage test သတ်မှတ်ပါ။
+- Management access ကို သီးခြား VLAN၊ least privilege နဲ့ ထိန်းပါ။ Log payload မှာ sensitive data ပါနိုင်လို့ retention/access control ထည့်ပါ။
+
+```bash
+sudo journalctl -u suricata --since today --no-pager
+sudo tail -n 2000 /var/log/suricata/eve.json | jq 'select(.event_type=="stats") | .stats.capture'
+df -h
+```
+
+Production တင်မယ့် config အပြည့်အစုံနဲ့ capacity ကို ကိုယ့် environment အတိုင်း validation လုပ်ပြီးမှ အသုံးပြုပါ။
+
+[မာတိကာ](../README.md)
