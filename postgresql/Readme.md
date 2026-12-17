@@ -1379,6 +1379,11 @@ Barman
 
 ## 29. Final Cluster Architecture
 
+
+<img src="../assets/guide-diagrams/postgresql-ha.svg" alt="PostgreSQL + Patroni HA — illustrative reference" width="960" />
+
+*Architecture / Workflow နမူနာပုံ — live deployment မဟုတ်ပါ။* [Official reference](https://patroni.readthedocs.io/en/latest/)
+
 ```text
                      Application
                           |

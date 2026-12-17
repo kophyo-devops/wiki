@@ -16,6 +16,11 @@ Reusable NGINX configuration guides for web serving, reverse proxying and applic
 
 ## Documentation
 
+
+<img src="../assets/guide-diagrams/nginx-roles.svg" alt="NGINX deployment roles — illustrative reference" width="960" />
+
+*Architecture / Workflow နမူနာပုံ — live deployment မဟုတ်ပါ။* [Official reference](https://nginx.org/en/docs/)
+
 | Area | Guide | Purpose |
 | :--- | :--- | :--- |
 | Load balancing | [Load Balancer](./Load%20Balancer/Readme.md) | Distribute traffic across upstream services |

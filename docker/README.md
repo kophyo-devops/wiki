@@ -21,6 +21,11 @@ This repository is intended for system administrators, DevOps engineers, and dev
 
 ## Documentation Index
 
+
+<img src="../assets/guide-diagrams/docker-architecture.svg" alt="Docker architecture — illustrative reference" width="960" />
+
+*Architecture / Workflow နမူနာပုံ — live deployment မဟုတ်ပါ။* [Official reference](https://docs.docker.com/get-started/docker-overview/)
+
 | Platform | Documentation |
 | --- | --- |
 | Ubuntu | [Docker Engine for Ubuntu](ubuntu/) |

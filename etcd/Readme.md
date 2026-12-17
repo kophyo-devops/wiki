@@ -8,6 +8,11 @@ service implementation ပြုလုပ်ရာတွင် အဆင်ပ�
 
 ## မာတိကာ (Table of Contents)
 
+
+<img src="../assets/guide-diagrams/etcd-quorum.svg" alt="etcd three-member cluster — illustrative reference" width="960" />
+
+*Architecture / Workflow နမူနာပုံ — live deployment မဟုတ်ပါ။* [Official reference](https://etcd.io/docs/)
+
 - [Design and Planning](./guided/1.%20design_plan.md#design-and-planning)
 - [OS Preparation](./guided/2.%20os_preparation.md#os-preparation)
   - [Name resolution](./guided/2.%20os_preparation.md#name-resolution)

@@ -6,6 +6,11 @@ Network Time Protocol ကို Infra ရဲ့ Requirement အရ အမျိ�
 
 ## မာတိကာ (Table of Contents)
 
+
+<img src="../assets/guide-diagrams/chrony-ntp.svg" alt="Chrony time synchronization — illustrative reference" width="960" />
+
+*Architecture / Workflow နမူနာပုံ — live deployment မဟုတ်ပါ။* [Official reference](https://chrony-project.org/documentation.html)
+
 1. [NTP Server Installation](./server/installation.md)
 2. [NTP Server Configuration](./server/configuration.md)
 3. [NTP Client Installation](./client/installation.md)

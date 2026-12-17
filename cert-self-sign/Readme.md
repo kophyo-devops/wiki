@@ -138,6 +138,11 @@ sudo ls -lah "${CERT_DIR}"
 
 ## 4. Self-Signed Certificate ထုတ်ခြင်း
 
+
+<img src="../assets/guide-diagrams/tls-workflow.svg" alt="Self-signed TLS workflow — illustrative reference" width="960" />
+
+*Architecture / Workflow နမူနာပုံ — live deployment မဟုတ်ပါ။* [Official reference](https://docs.openssl.org/)
+
 Domain Name နဲ့ IP Address နှစ်မျိုးလုံးနဲ့ အသုံးပြုနိုင်ရန် `subjectAltName` (SAN) ထည့်ပြီး Certificate ထုတ်ပါ။
 
 ```bash

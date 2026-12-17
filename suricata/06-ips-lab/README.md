@@ -69,6 +69,11 @@ Configuration test အောင်ပြီး inline lab မှာသာ rule a
 
 ## IDS to IPS Migration — Step by Step
 
+
+<img src="../../assets/guide-diagrams/suricata-inline.svg" alt="Suricata inline IPS — illustrative reference" width="960" />
+
+*Architecture / Workflow နမူနာပုံ — live deployment မဟုတ်ပါ။* [Official reference](https://docs.suricata.io/en/latest/ips/setting-up-ipsinline-for-linux.html)
+
 IDS မှာ mirror port တစ်ခုတည်းနဲ့ စစ်တာပါ။ IPS မှာ Client နှင့် Server ကြား Suricata ကို မဖြစ်မနေ ဖြတ်ရပါမယ်။ alert ကို drop ပြောင်းရုံနဲ့ IDS က IPS မဖြစ်ပါ။
 
 ```text

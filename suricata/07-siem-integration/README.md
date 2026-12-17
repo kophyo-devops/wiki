@@ -127,6 +127,11 @@ sudo journalctl -u evebox -b --no-pager
 
 ### Step 6 — Admin Dashboard အသုံးပြုခြင်း
 
+
+<img src="../../assets/guide-diagrams/evebox-alerts.svg" alt="EveBox alert triage — illustrative reference" width="960" />
+
+*UI အကြမ်းဖျဉ်း နမူနာပုံ — Official Screenshot မဟုတ်ပါ။* [Official reference](https://evebox.org/)
+
 1. Login ဝင်ပြီး recent alerts ကို ကြည့်ပါ။
 2. Time range ကို နောက်ဆုံး 15 မိနစ် ရွေးပါ။
 3. Phase 05 ရဲ့ ICMP lab ကို ပြန်စမ်းပါ။

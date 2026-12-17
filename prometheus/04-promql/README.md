@@ -6,6 +6,11 @@
 
 ## 1. Query အခြေခံ
 
+
+<img src="../../assets/guide-diagrams/prometheus-query.svg" alt="Prometheus expression browser — illustrative reference" width="960" />
+
+*UI အကြမ်းဖျဉ်း နမူနာပုံ — Official Screenshot မဟုတ်ပါ။* [Official reference](https://prometheus.io/docs/visualization/browser/)
+
 up က Instant Vector ဖြစ်ပြီး အချိန်တစ်ခုမှာ ရှိတဲ့ Value တွေကို ပြပါတယ်။ up[5m] က Range Vector ဖြစ်လို့ ငါးမိနစ်အတွင်း Sample တွေကို ရွေးပေးပါတယ်။ 100 က Scalar ပါ။
 
 Label Filter ရေးရာမှာ =၊ !=၊ =~၊ !~ ကို သုံးနိုင်ပါတယ်။ Regex က အစအဆုံး Match ဖြစ်ရပါတယ်။

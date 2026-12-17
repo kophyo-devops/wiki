@@ -66,6 +66,11 @@ OpenBao ကို အသစ်တင်မယ်ဆိုရင် ဒီ guide 
 
 ## User Guide
 
+
+<img src="../assets/guide-diagrams/openbao-ui.svg" alt="OpenBao Web UI — illustrative reference" width="960" />
+
+*UI အကြမ်းဖျဉ်း နမူနာပုံ — Official Screenshot မဟုတ်ပါ။* [Official reference](https://openbao.org/docs/configuration/ui/)
+
 Server အဆင်သင့်ဖြစ်ရင် user account ဆောက်တာ၊ project အလိုက် permission ခွဲတာနဲ့ application ကနေ secret ယူသုံးတာကို ဒီ guide အတိုင်း ဆက်လုပ်ပါ။
 
 - Authentication Methods and Token Lifecycle

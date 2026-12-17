@@ -27,6 +27,11 @@ Project ရဲ့ `engines.node`၊ dependency နဲ့ CI/CD runtime ကို
 
 ## Installation Guides
 
+
+<img src="../assets/guide-diagrams/node-runtime.svg" alt="Node.js runtime — illustrative reference" width="960" />
+
+*Architecture / Workflow နမူနာပုံ — live deployment မဟုတ်ပါ။* [Official reference](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
+
 | Platform | Installation method | Guide |
 | --- | --- | --- |
 | Ubuntu 24.04 LTS | Official Linux x64 tarball | [Read guide](./linux/24.04%20Lts/README.md) |
