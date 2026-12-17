@@ -15,6 +15,7 @@
   - [Step 5 — Service start နဲ့ Browser login](#section-2-step-5)
   - [Step 6 — Admin Dashboard အသုံးပြုခြင်း](#section-2-step-6)
 - [3. Wazuh Dashboard နှင့် ချိတ်မယ်](#section-3)
+- [Clear NDR Community — Full deployment and dashboard guide](./clear-ndr/README.md)
 - [4. Clear NDR Community — All-in-one Solution](#section-4)
   - [Step 1 — Docker နှင့် interface စစ်ပါ](#section-4-step-1)
   - [Step 2 — stamusctl installer](#section-4-step-2)
@@ -172,6 +173,8 @@ sudo tail -n 50 /var/ossec/logs/ossec.log
 Wazuh version အသစ်များတွင် Ruleset management > Overview > Standard space မှာ suricata integration ကို ရှာပြီး Enable လုပ်ပါ။ Explore > Discover မှာ `wazuh.integration.name: suricata` နဲ့ ရှာပါ။ Threat Hunting > Findings မှာ alert ကို ဖွင့်ပြီး IP၊ timestamp၊ signature ကို စစ်ပါ။ အဟောင်း version တွင် Threat Hunting မှာ `rule.groups: suricata` ကဲ့သို့ filter သုံးရနိုင်ပါတယ်။ Field names ကို actual event JSON နဲ့ တိုက်စစ်ပါ။
 
 <a name="section-4"></a>
+
+> Lab, UAT, Production, official generated Docker Compose, Web UI, TLS, backup နှင့် troubleshooting အပြည့်အစုံကို [Clear NDR Community deployment guide](./clear-ndr/README.md) တွင် ကြည့်ပါ။ အောက်က နမူနာက quick overview သာ ဖြစ်ပါတယ်။
 
 ## 4. Clear NDR Community — All-in-one Solution
 
