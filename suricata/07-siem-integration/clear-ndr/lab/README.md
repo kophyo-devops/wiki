@@ -78,7 +78,7 @@ Windows browser မှ https://localhost/ ကိုဖွင့်ပါ။ Port
 
 ## 4. Ubuntu VM lab — recommended
 
-Ubuntu 24.04 amd64 VM (4–8 vCPU / 12–16 GB RAM နမူနာ) မှာ [Docker Engine guide](../../../02-installation/README.md) အတိုင်း Docker Engine + Compose plugin setup လုပ်ပါ။ Official lab guide ရဲ့ dummy interface နည်းက PCAP analysis ကို normal network traffic နဲ့ မရောအောင် ကူညီပါတယ်။
+Ubuntu 24.04 amd64 VM (4–8 vCPU / 12–16 GB RAM နမူနာ) မှာ [Docker Engine guide](../../../../docker/README.md) အတိုင်း Docker Engine + Compose plugin setup လုပ်ပါ။ Official lab guide ရဲ့ dummy interface နည်းက PCAP analysis ကို normal network traffic နဲ့ မရောအောင် ကူညီပါတယ်။
 
 ~~~bash
 sudo ip link add tppdummy0 type dummy
