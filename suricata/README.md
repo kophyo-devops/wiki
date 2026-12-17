@@ -13,7 +13,8 @@ Suricata က OISF ရဲ့ open-source network security engine ဖြစ်ပ�
 | အပိုင်း | အကြောင်းအရာ |
 |---|---|
 | [01 — Fundamentals](./01-fundamentals/README.md) | IDS၊ IPS၊ NSM နှင့် traffic visibility |
-| [02 — Installation](./02-installation/README.md) | Ubuntu VM၊ systemd၊ package installation |
+| [02 — Installation](./02-installation/README.md) | Ubuntu VM၊ Windows Native၊ Docker Desktop နှင့် Docker Engine |
+| [02 — Docker Compose Deployment](./02-installation/docker/README.md) | Lab / UAT / Production၊ image promotion၊ hardening နှင့် rollback |
 | [03 — Configuration](./03-configuration/README.md) | HOME_NET၊ AF_PACKET၊ EVE JSON |
 | [04 — User Guide](./04-user-guide/README.md) | Rules၊ alerts၊ log analysis |
 | [05 — IDS Lab](./05-ids-lab/README.md) | ကိုယ်ပိုင် VM lab မှာ detection စမ်းသပ်ခြင်း |
