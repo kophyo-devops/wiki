@@ -10,6 +10,8 @@
 - [Production Checklist](#checklist)
 - [Monitoring Commands](#monitoring)
 - [Production Validation](#validation)
+- [Lab, UAT & Production Gates](#environment-gates)
+- [Operation Handover](#handover)
 
 <a name="network-placement"></a>
 
@@ -42,6 +44,50 @@ df -h
 ## Production Validation
 
 Production တင်မယ့် config အပြည့်အစုံနဲ့ capacity ကို ကိုယ့် environment အတိုင်း validation လုပ်ပြီးမှ အသုံးပြုပါ။
+
+
+<a name="environment-gates"></a>
+
+## Lab, UAT & Production Gates
+
+| Environment | Goal | Exit criteria |
+|---|---|---|
+| Lab | Install၊ capture၊ alert၊ block စမ်းရန် | Config test၊ positive/negative test pass |
+| UAT | Production-like topology နှင့် service regression | Approved test matrix၊ performance baseline၊ rollback pass |
+| Production | Controlled rollout | Change approval၊ maintenance window၊ backup၊ support owner ready |
+
+Production change မတိုင်မီ network path၊ VLAN၊ traffic volume၊ service owner၊ detection coverage၊ RTO၊ retention၊ fail-open/fail-closed design တို့ကို အတည်ပြုပါ။ Acceptable latency နှင့် packet-loss threshold ကို service owner နှင့် သတ်မှတ်ပါ။ IDS mode နဲ့ baseline စုဆောင်းပြီး false positives ကို သုံးသပ်ပါ။ IPS rollout မှာ approved rule group အနည်းငယ်ဖြင့် စတင်ပြီး regression test ပြန်လုပ်ပါ။
+
+<a name="handover"></a>
+
+## Operation Handover
+
+Daily: Dashboard တွင် sensor health၊ last event timestamp၊ alert queue၊ packet drop counter၊ ingestion delay နဲ့ storage usage ကြည့်ပါ။ Analyst က alert တစ်ခုချင်းစီကို service context နဲ့ စစ်ပြီး case ID သတ်မှတ်ပါ။
+
+Weekly: rule update မတိုင်မီ backup၊ staged config test၊ approved ruleset diff နှင့် rollback ပြင်ပါ။ Update ပြီးလျှင် known benign lab test event နှင့် dashboard ingestion ကို စစ်ပါ။
+
+Monthly: retention policy၊ certificate expiration၊ account access၊ software security updates၊ restore test နဲ့ capacity trend ကို review လုပ်ပါ။
+
+```bash
+sudo systemctl is-active suricata
+sudo suricata -T -c /etc/suricata/suricata.yaml
+sudo journalctl -u suricata --since '24 hours ago' -p warning
+df -h /var/log/suricata
+sudo tail -n 2000 /var/log/suricata/eve.json | jq -c 'select(.event_type=="stats") | .stats.capture'
+```
+
+Counter အကြွင်းမဲ့တန်ဖိုးထက် interval နှစ်ခုကြား delta ကို သုံးပါ။ Log rotation နှင့် stats interval အလိုက် output မရှိနိုင်လို့ dashboard time range နှင့် current log ကို စစ်ပါ။
+
+Handover checklist:
+- [ ] Architecture diagram၊ NIC/VLAN mapping၊ management URL၊ owner
+- [ ] Package/image version၊ config/ruleset backup နှင့် restore procedure
+- [ ] Dashboard accounts/roles (password မပါ)
+- [ ] Lab/UAT acceptance evidence၊ known issues နှင့် change record
+- [ ] Alert escalation matrix၊ support contact၊ maintenance schedule
+- [ ] Production rollback/bypass test evidence၊ recovery procedure
+
+ဒီ runbook က example ဖြစ်ပြီး organization-specific thresholds၊ approval authority နှင့် actual deployment evidence ဖြည့်ရန် လိုပါသေးတယ်။
+
 
 ---
 
