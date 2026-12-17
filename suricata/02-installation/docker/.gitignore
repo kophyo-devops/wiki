@@ -8,3 +8,4 @@ uat/rules/
 production/rules/
 *.pcap
 *.pcapng
+**/candidate/
