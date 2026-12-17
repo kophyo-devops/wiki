@@ -1,6 +1,20 @@
 # Node.js Installation Notes
 
-Server နဲ့ development workstation တွေအတွက် Node.js installation guide တွေကို OS အလိုက် ခွဲထားပါတယ်။ Version v24.14.1 ကို reference အနေနဲ့ သတ်မှတ်ထားပြီး Linux မှာ official binary နဲ့ symlink၊ Windows မှာ official MSI နည်း သုံးထားပါတယ်။
+Server နဲ့ development workstation တွေအတွက် Node.js installation guide တွေကို OS အလိုက် ခွဲထားပါတယ်။ လက်ရှိ support ရှိတဲ့ LTS major version အားလုံးအတွက် guide ထားပြီး Linux မှာ official binary နဲ့ symlink၊ Windows မှာ official MSI နည်း သုံးထားပါတယ်။
+
+## Supported LTS Versions
+
+2026-12-17 မှာ စစ်ထားတဲ့ supported LTS စာရင်းပါ။ သုံးမျိုးလုံး 2026-12-09 security release ဖြစ်ပါတယ်။
+
+| Version | Codename | Status | EOL |
+| --- | --- | --- | --- |
+| [v26.15.0](https://nodejs.org/en/blog/release/v26.15.0/) | Lithium | Active LTS | 2029-04-30 |
+| [v24.24.0](https://nodejs.org/en/blog/release/v24.24.0/) | Krypton | Maintenance LTS | 2028-04-30 |
+| [v22.24.0](https://nodejs.org/en/blog/release/v22.24.0/) | Jod | Maintenance LTS | 2027-04-30 |
+
+Project ရဲ့ `engines.node`၊ dependency နဲ့ CI/CD runtime ကို စစ်ပြီး version တစ်မျိုးရွေးပါ။ အသစ်စမယ့် project အတွက် Node.js 26 ကို ဦးစားပေးစဉ်းစားနိုင်ပါတယ်။ Node.js 20 နဲ့ အောက်က version တွေ EOL ဖြစ်နေပါပြီ။ နောက်ပိုင်း release အသစ်ထွက်ရင် [official release schedule](https://nodejs.org/en/about/previous-releases) နဲ့ [download archive](https://nodejs.org/en/download) ကို ပြန်စစ်ပါ။
+
+## Installation Guides
 
 | Platform | Installation method | Guide |
 | --- | --- | --- |
@@ -11,6 +25,6 @@ Server နဲ့ development workstation တွေအတွက် Node.js instal
 
 Linux မှာ `/usr/local/nodejs` က active runtime ကို ညွှန်းထားတဲ့ symlink ဖြစ်ပြီး version အစစ်တွေကို `/usr/local/nodejs-versions/` အောက်မှာ သိမ်းပါတယ်။ Node.js ကို apt/dnf repository ကနေ install လုပ်ထားတာ မဟုတ်လို့ runtime security update ကို ကိုယ်တိုင် စီမံရပါမယ်။
 
-Production မှာ application compatibility နဲ့ security patch ကို စစ်ပြီးမှ version တင်ပါ။ v24.14.1 က latest release လို့ မဆိုလိုပါဘူး။
+အရင် v24.14.1 installation note တွေကို OS folder တစ်ခုချင်းစီထဲမှာ `v24.14.1.md` အနေနဲ့ သိမ်းထားပါတယ်။ ဒါက historical reference ပါ၊ လက်ရှိ security patch မဟုတ်ပါဘူး။
 
 [Official Node.js releases](https://nodejs.org/en/download) · [Service configuration index](../Readme.md)

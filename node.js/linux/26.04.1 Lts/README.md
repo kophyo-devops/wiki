@@ -1,13 +1,23 @@
-# Node.js v24.14.1 ကို Ubuntu 26.04.1 LTS (Resolute) မှာ Install လုပ်နည်း
+# Node.js LTS ကို Ubuntu 26.04.1 LTS (Resolute) မှာ Install လုပ်နည်း
 
 > **Method:** Official Linux x64 tarball  
-> **Node.js:** v24.14.1 (Krypton LTS, fixed reference version)
+> **Node.js:** 26 / 24 / 22 LTS · Reviewed 2026-12-17
 
 Node.js ကို package repo မချိတ်ဘဲ official binary တိုက်ရိုက်ချတဲ့နည်းပါ။ Server တစ်လုံးချင်းစီမှာ version တူအောင် ထိန်းချင်တဲ့အခါ အသုံးဝင်ပါတယ်။ npm နဲ့ npx ပါပြီးသားမို့ သီးသန့် install မလုပ်ရပါဘူး။
 
 26.04.1 က 26.04 LTS ရဲ့ point release ဖြစ်လို့ VERSION_ID မှာ 26.04 လို့ပဲ တွေ့ရနိုင်ပါတယ်။ ဒီနည်းက Node.js ကို OS repo နဲ့ သီးသန့်ထားတာပါ။
 
-v24.14.1 ကို မူရင်း guide အတိုင်း သုံးထားပါတယ်။ နောက်ဆုံး security patch လို့ မဆိုလိုပါဘူး။ Production အတွက် လက်ရှိ [Node.js release](https://nodejs.org/en/download) ကို ပြန်စစ်ပြီး application နဲ့ ကိုက်တဲ့ supported patch version ကို ရွေးပါ။
+## Version ရွေးပါ
+
+2026-12-17 မှာ စစ်ထားတဲ့ supported LTS စာရင်းပါ။ သုံးမျိုးလုံး 2026-12-09 security release ဖြစ်ပါတယ်။
+
+| Version | Codename | Status | EOL |
+| --- | --- | --- | --- |
+| [v26.15.0](https://nodejs.org/en/blog/release/v26.15.0/) | Lithium | Active LTS | 2029-04-30 |
+| [v24.24.0](https://nodejs.org/en/blog/release/v24.24.0/) | Krypton | Maintenance LTS | 2028-04-30 |
+| [v22.24.0](https://nodejs.org/en/blog/release/v22.24.0/) | Jod | Maintenance LTS | 2027-04-30 |
+
+Project ရဲ့ `engines.node`၊ dependency နဲ့ CI/CD runtime ကို စစ်ပြီး version တစ်မျိုးရွေးပါ။ အသစ်စမယ့် project အတွက် Node.js 26 ကို ဦးစားပေးစဉ်းစားနိုင်ပါတယ်။ Node.js 20 နဲ့ အောက်က version တွေ EOL ဖြစ်နေပါပြီ။ နောက်ပိုင်း release အသစ်ထွက်ရင် [official release schedule](https://nodejs.org/en/about/previous-releases) နဲ့ [download archive](https://nodejs.org/en/download) ကို ပြန်စစ်ပါ။
 
 ## 1. OS နဲ့ လက်ရှိ Node.js ကို စစ်ပါ
 
@@ -24,7 +34,7 @@ ls -ld /usr/local/nodejs /usr/local/bin/{node,npm,npx} 2>/dev/null || true
 
 ID=ubuntu, VERSION_ID="26.04", VERSION_CODENAME=resolute; point release ကို PRETTY_NAME သို့မဟုတ် /etc/os-release ထဲမှာ စစ်ပါ။
 
-ဒီ guide က x86_64 (amd64) အတွက်ပါ။ Node.js 24 official Linux binary အတွက် kernel 4.18+, glibc 2.28+ နဲ့ GLIBCXX_3.4.25 ရနိုင်တဲ့ libstdc++ လိုပါတယ်။ ARM64 ဆို [release archive](https://nodejs.org/dist/v24.14.1/) ထဲက arm64 tarball နဲ့ သက်ဆိုင်တဲ့ checksum ကို သုံးရပါမယ်။
+ဒီ guide က x86_64 (amd64) GNU/Linux binary အတွက်ပါ။ Node.js major version တစ်ခုချင်းစီရဲ့ kernel၊ glibc၊ libstdc++ requirement ကို References ထဲက BUILDING.md နဲ့ စစ်ပါ။ Node.js 26 မှာ `libatomic.so.1` လိုပါတယ်။ ARM64 စက်ဆို version တူတဲ့ `linux-arm64.tar.xz` နဲ့ checksum ကို သုံးရပါမယ်။ Oracle Linux 9.3 အပါအဝင် host တစ်ခုချင်းစီမှာ library compatibility ကို စစ်ပြီးမှ service တင်ပါ။
 
 Node.js ရှိပြီးသား server ဆိုရင် ဘယ်နည်းနဲ့ install ထားလဲ အရင်စစ်ပါ။ apt/dnf၊ nvm သို့မဟုတ် PM2 service သုံးနေတဲ့ host မှာ အဟောင်းကို အလွယ်တကူ ဖျက်မပစ်ပါနဲ့။
 
@@ -32,20 +42,29 @@ Node.js ရှိပြီးသား server ဆိုရင် ဘယ်နည
 
 ```bash
 sudo apt update
-sudo apt install -y ca-certificates wget tar xz-utils libstdc++6
+sudo apt install -y ca-certificates wget tar xz-utils libstdc++6 libatomic1
 ```
 
 OS package upgrade လိုရင် သီးသန့် maintenance window မှာ လုပ်ပါ။ Production service run နေရင်း full upgrade မလုပ်ပါနဲ့။
 
 ## 3. Download, SHA-256 Check နဲ့ Extract
 
+| Version | Linux x64 tarball | SHA-256 manifest |
+| --- | --- | --- |
+| v26.15.0 | [Download](https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.xz) | [SHASUMS256.txt](https://nodejs.org/dist/v26.15.0/SHASUMS256.txt) |
+| v24.24.0 | [Download](https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz) | [SHASUMS256.txt](https://nodejs.org/dist/v24.24.0/SHASUMS256.txt) |
+| v22.24.0 | [Download](https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz) | [SHASUMS256.txt](https://nodejs.org/dist/v22.24.0/SHASUMS256.txt) |
+
 Official release page မှာ tarball နဲ့ checksum နှစ်ခုလုံးရှိပါတယ်။ အောက်က block ကို Bash terminal မှာ တစ်ခုလုံး run ပါ။ Download ကို root နဲ့ မလုပ်ဘဲ checksum မှန်မှ system folder ထဲ extract လုပ်ထားပါတယ်။
 
 ```bash
 (
   set -eu
-  VERSION=v24.14.1
-  EXPECTED_SHA256=84d38715d449447117d05c3e71acd78daa49d5b1bfa8aacf610303920c3322be
+  read -r -p "Node.js version (v26.15.0 / v24.24.0 / v22.24.0): " VERSION
+  case "$VERSION" in
+    v26.15.0|v24.24.0|v22.24.0) ;;
+    *) echo "Choose a listed LTS version."; exit 1 ;;
+  esac
   NAME="node-${VERSION}-linux-x64"
   ARCHIVE="${NAME}.tar.xz"
   BASE=/usr/local/nodejs-versions
@@ -53,9 +72,11 @@ Official release page မှာ tarball နဲ့ checksum နှစ်ခုလ
   [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
   WORKDIR=$(mktemp -d)
   cd "$WORKDIR"
-  wget "https://nodejs.org/dist/${VERSION}/${ARCHIVE}"
+  wget --https-only "https://nodejs.org/dist/${VERSION}/${ARCHIVE}"
+  wget --https-only "https://nodejs.org/dist/${VERSION}/SHASUMS256.txt"
   ls -lh "$ARCHIVE"
-  printf "%s  %s\n" "$EXPECTED_SHA256" "$ARCHIVE" | sha256sum -c -
+  awk -v f="$ARCHIVE" '$2 == f { print; n++ } END { if (n != 1) exit 1 }' SHASUMS256.txt > selected.sha256
+  sha256sum -c selected.sha256
   tar -tf "$ARCHIVE" >/dev/null
   sudo install -d -m 0755 "$BASE"
   if sudo test -e "$BASE/$NAME" || sudo test -L "$BASE/$NAME"; then
@@ -68,15 +89,15 @@ Official release page မှာ tarball နဲ့ checksum နှစ်ခုလ
 )
 ```
 
-`OK` မပြဘူး၊ download မပြီးဘူးဆိုရင် block က ရပ်သွားပါမယ်။ အမှားကို ဖြေရှင်းပြီးမှ ဆက်လုပ်ပါ။ SHA-256 တန်ဖိုးက v24.14.1 Linux x64 archive အတွက်ပါ။ Version ပြောင်းရင် checksum ပါပြောင်းရပါမယ်။ ပိုတင်းကျပ်တဲ့ supply-chain policy ရှိရင် official signed SHASUMS ကို trusted release keys နဲ့ သီးသန့်အတည်ပြုပါ။
+`OK` မပြဘူး၊ download မပြီးဘူးဆိုရင် block က ရပ်သွားပါမယ်။ အမှားကို ဖြေရှင်းပြီးမှ ဆက်လုပ်ပါ။ ရွေးထားတဲ့ version ရဲ့ official SHASUMS256.txt ကို download လုပ်ပြီး file name အတိအကျနဲ့ checksum စစ်ထားပါတယ်။ HTTPS manifest နဲ့ checksum စစ်တာက signed manifest verification နဲ့ မတူပါဘူး။ ပိုတင်းကျပ်တဲ့ supply-chain policy ရှိရင် official signed SHASUMS ကို trusted release keys နဲ့ သီးသန့်အတည်ပြုပါ။
 
 ## 4. System Path နဲ့ Symlink ချိတ်ပါ
 
-မူရင်း `/usr/local/nodejs` path ကို ဆက်သုံးထားပါတယ်။ Binary အစစ်ကို version folder ထဲထားပြီး active version ကို symlink နဲ့ ရွေးထားတာပါ။ Version အဟောင်းကို မဖျက်ဘဲ ပြန်ပြောင်းနိုင်ပါတယ်။
+မူရင်း `/usr/local/nodejs` path ကို ဆက်သုံးထားပါတယ်။ အောက်က directory layout က v26.15.0 ဥပမာပါ။ Step 3 မှာ download လုပ်ခဲ့တဲ့ version ကိုပဲ ပြန်ရွေးပါ။ Binary အစစ်ကို version folder ထဲထားပြီး active version ကို symlink နဲ့ ရွေးထားတာပါ။ Version အဟောင်းကို မဖျက်ဘဲ ပြန်ပြောင်းနိုင်ပါတယ်။
 
 ```text
-/usr/local/nodejs-versions/node-v24.14.1-linux-x64/
-/usr/local/nodejs -> /usr/local/nodejs-versions/node-v24.14.1-linux-x64
+/usr/local/nodejs-versions/node-v26.15.0-linux-x64/
+/usr/local/nodejs -> /usr/local/nodejs-versions/node-v26.15.0-linux-x64
 /usr/local/bin/node -> /usr/local/nodejs/bin/node
 /usr/local/bin/npm  -> /usr/local/nodejs/bin/npm
 /usr/local/bin/npx  -> /usr/local/nodejs/bin/npx
@@ -87,7 +108,12 @@ Official release page မှာ tarball နဲ့ checksum နှစ်ခုလ
 ```bash
 (
   set -eu
-  TARGET=/usr/local/nodejs-versions/node-v24.14.1-linux-x64
+  read -r -p "Node.js version (v26.15.0 / v24.24.0 / v22.24.0): " VERSION
+  case "$VERSION" in
+    v26.15.0|v24.24.0|v22.24.0) ;;
+    *) echo "Choose a listed LTS version."; exit 1 ;;
+  esac
+  TARGET="/usr/local/nodejs-versions/node-${VERSION}-linux-x64"
   test -x "$TARGET/bin/node"
   for p in /usr/local/nodejs /usr/local/bin/node /usr/local/bin/npm /usr/local/bin/npx; do
     if [ -e "$p" ] || [ -L "$p" ]; then
@@ -116,7 +142,7 @@ node -p 'process.execPath'
 node -e 'console.log("Node.js is working")'
 ```
 
-node version က v24.14.1 ဖြစ်ရပါမယ်။ npm နဲ့ npx က bundled version ကို ပြပါမယ်။ `/usr/local/bin` PATH ထဲ မပါရင် လက်ရှိ shell အတွက် အောက်က command သုံးပြီး login profile မှာလည်း လိုအပ်သလို ပြင်ပါ။
+node version က ရွေးခဲ့တဲ့ v26.15.0၊ v24.24.0 သို့မဟုတ် v22.24.0 နဲ့ ကိုက်ရပါမယ်။ npm နဲ့ npx က bundled version ကို ပြပါမယ်။ `/usr/local/bin` PATH ထဲ မပါရင် လက်ရှိ shell အတွက် အောက်က command သုံးပြီး login profile မှာလည်း လိုအပ်သလို ပြင်ပါ။
 
 ```bash
 export PATH="/usr/local/bin:$PATH"
@@ -145,7 +171,12 @@ readlink -f /usr/local/bin/node
   for name in node npm npx; do
     test "$(readlink "/usr/local/bin/$name")" = "/usr/local/nodejs/bin/$name" || exit 1
   done
-  TARGET=/usr/local/nodejs-versions/node-v24.14.1-linux-x64
+  read -r -p "Node.js version (v26.15.0 / v24.24.0 / v22.24.0): " VERSION
+  case "$VERSION" in
+    v26.15.0|v24.24.0|v22.24.0) ;;
+    *) echo "Choose a listed LTS version."; exit 1 ;;
+  esac
+  TARGET="/usr/local/nodejs-versions/node-${VERSION}-linux-x64"
   test -x "$TARGET/bin/node"
   BACKUP="/usr/local/nodejs-backup-$(date +%Y%m%d-%H%M%S)"
   test ! -e "$BACKUP" && test ! -L "$BACKUP"
@@ -164,12 +195,12 @@ Backup folder ကို မဖျက်သေးပါနဲ့။ Global npm pa
 
 ## 7. Version Upgrade & Rollback
 
-Version အသစ်တင်ဖို့ Step 3 ထဲက VERSION နဲ့ EXPECTED_SHA256 ကို approved release အတိုင်း ပြင်ပြီး block ပြန် run ပါ။ အဟောင်း folder ကို မဖျက်ဘဲ version အသစ် သီးခြားရောက်လာပါမယ်။ Application dependencies နဲ့ native addons ကို staging မှာ စမ်းပြီး service ရပ်ထားချိန်မှာ အောက်က block နဲ့ active version ပြောင်းပါ။
+Version အသစ်တင်ဖို့ Step 3 ကို ပြန် run ပြီး supported version ရွေးပါ။ ဒီစာရင်းထက် အသစ်ထွက်လာရင် official release နဲ့ support status စစ်ပြီး `case` ထဲက version စာရင်းကို update လုပ်ပါ။ Checksum က version အလိုက် official manifest ကနေ ယူပါတယ်။ အဟောင်း folder ကို မဖျက်ဘဲ version အသစ် သီးခြားရောက်လာပါမယ်။ Application dependencies နဲ့ native addons ကို staging မှာ စမ်းပြီး service ရပ်ထားချိန်မှာ အောက်က block နဲ့ active version ပြောင်းပါ။
 
 ```bash
 (
   set -eu
-  read -r -p "Approved version (e.g. v24.14.1): " VERSION
+  read -r -p "Installed version (e.g. v26.15.0): " VERSION
   [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
   TARGET="/usr/local/nodejs-versions/node-${VERSION}-linux-x64"
   test -x "$TARGET/bin/node"
@@ -224,9 +255,15 @@ Project မှာ lockfile ရှိရင် service user အနေနဲ့ pr
 
 ## References
 
-- [Node.js v24.14.1 release and checksums](https://nodejs.org/en/blog/release/v24.14.1/)
-- [Official binary archive](https://nodejs.org/dist/v24.14.1/)
-- [Node.js v24.14.1 platform requirements](https://github.com/nodejs/node/blob/v24.14.1/BUILDING.md)
+- [v26.15.0 release notes](https://nodejs.org/en/blog/release/v26.15.0/)
+- [v26.15.0 platform requirements](https://github.com/nodejs/node/blob/v26.15.0/BUILDING.md)
+- [v24.24.0 release notes](https://nodejs.org/en/blog/release/v24.24.0/)
+- [v24.24.0 platform requirements](https://github.com/nodejs/node/blob/v24.24.0/BUILDING.md)
+- [v22.24.0 release notes](https://nodejs.org/en/blog/release/v22.24.0/)
+- [v22.24.0 platform requirements](https://github.com/nodejs/node/blob/v22.24.0/BUILDING.md)
+- [Official release schedule](https://nodejs.org/en/about/previous-releases)
+- [Release verification](https://github.com/nodejs/node#verifying-binaries)
+- [အရင် v24.14.1 guide (historical)](./v24.14.1.md)
 - [Linux guide index](../README.md)
 
 မူရင်း installation note ကို အခြေခံပြီး versioned directory၊ checksum နဲ့ rollback အပိုင်း ထပ်ဖြည့်ထားပါတယ်။ ဒီ OS ပေါ်မှာ actual installation ပြန် run ထားတဲ့ test record မဟုတ်ပါဘူး။
