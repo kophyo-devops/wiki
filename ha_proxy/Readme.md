@@ -269,6 +269,8 @@ UAT မှာ actual traffic volume၊ peak concurrency၊ timeout၊ latency၊
 
 HAProxy VM တစ်စက်ပျက်ရင် service ပျက်နိုင်လို့ HA requirement ရှိလျှင် VM နှစ်စက်နှင့် VIP/Keepalived သို့မဟုတ် upstream HA load balancing ကို design လုပ်ပါ။ VIP failover၊ split-brain prevention၊ network reachability နှင့် failure tests ကို သီးခြား အတည်ပြုပါ။ ဒီ guide က single HAProxy lab ဖြစ်ပါတယ်။
 
+VM နှစ်စက်ဖြင့် VIP failover ပြုလုပ်ရန် [Keepalived Installation & Operations](../keepalived/README.md) ကို ဖတ်ပါ။
+
 Change မလုပ်မီ configuration backup ယူပါ။
 
 ```bash

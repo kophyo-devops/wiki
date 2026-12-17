@@ -80,6 +80,10 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 
 - [HAProxy Installation, Configuration & Operations](./ha_proxy/Readme.md)
 
+## Keepalived
+
+- [Keepalived — VRRP, VIP, Linux installation & Windows alternatives](./keepalived/README.md)
+
 ---
 
 [Image sources and open-source licenses](./assets/project-icons/IMAGE-SOURCES.md)
