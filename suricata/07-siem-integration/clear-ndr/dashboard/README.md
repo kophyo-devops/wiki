@@ -16,6 +16,36 @@
 
 Browser မှ HTTPS management URL ကို သုံးပါ။ Menu နာမည်တွေ release အလိုက် ကွာနိုင်ပါတယ်။ Official UI screenshot reference: [User interfaces](https://docs.clearndr.io/docs/architecture/user-interfaces/). ဒီ repo ရဲ့ ပုံတွေက concept diagram ဖြစ်ပြီး actual screenshot မဟုတ်ပါ။
 
+## Official Web UI screenshots
+
+အောက်ကပုံတွေက Stamus Networks ရဲ့ official documentation မှ screenshot examples ဖြစ်ပါတယ်။ Release နှင့် actual data အလိုက် UI ကွာနိုင်ပါတယ်။ ကိုယ်တိုင် install/test လုပ်ထားတဲ့ screenshot မဟုတ်ပါ။
+
+### Scirius — IDS event detail
+
+<img src="https://docs.clearndr.io/assets/images/scirius-ui-event-b6c9c0f616ee6441540b193a9c99e751.png" alt="Scirius official IDS event detail" width="960" />
+
+Timestamp, Detection Method, Source IP, Destination IP, Flow နှင့် Related Events ကို ဖတ်ပါ။
+
+### OpenSearch Dashboards — Event analytics
+
+<img src="https://docs.clearndr.io/assets/images/dashboards-da27ff86a74223810d7a040efbdd40db.png" alt="OpenSearch official dashboard example" width="960" />
+
+Event count, time range, protocol breakdown နှင့် alert statistics ကို ကြည့်ပါ။
+
+### EveBox — Alert list
+
+<img src="https://docs.clearndr.io/assets/images/evebox-fa8129e9af2829fd0396d2e8b089a1f6.png" alt="EveBox official alerts list" width="960" />
+
+Timestamp, source/destination နှင့် signature ဖြင့် triage လုပ်ပါ။
+
+### Arkime — Sessions
+
+<img src="https://docs.clearndr.io/assets/images/arkime-7863c774c6ddb0dc612deb34647a4b13.png" alt="Arkime official sessions view" width="960" />
+
+Session timestamps, addresses, protocol, bytes နှင့် packets စစ်ပါ။
+
+Image source: [Official Clear NDR UI documentation](https://docs.clearndr.io/docs/architecture/user-interfaces/). ပုံတွေကို official site မှ တိုက်ရိုက် embed လုပ်ထားလို့ internet access လိုနိုင်ပါတယ်။
+
 ## 2. First login & account
 
 Official initial default clearndr/clearndr ကို isolated network မှာသာ ပထမဆုံးသုံးပါ။ Username → Account Settings → Change password. Admin account ကို နေ့စဉ် alert စစ်ဖို့ မသုံးဘဲ version မှာ ပံ့ပိုးတဲ့ user permissions အတိုင်း analyst account ခွဲပါ။ Role permission ကို login နှစ်ခုနဲ့ verify လုပ်ပါ။ Forgotten password ကို authorized operator က:
