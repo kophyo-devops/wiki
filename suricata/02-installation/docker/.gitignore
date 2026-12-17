@@ -1,0 +1,10 @@
+**/.env
+**/config/
+**/logs/
+**/pcap/
+**/evidence/
+**/backup/
+uat/rules/
+production/rules/
+*.pcap
+*.pcapng
