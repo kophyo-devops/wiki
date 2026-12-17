@@ -265,7 +265,7 @@ docker compose up -d --force-recreate sensor
 docker compose ps
 docker compose logs --tail=100 sensor
 docker compose exec sensor suricatasc -c uptime /run/suricata/suricata-command.socket
-docker compose exec sensor suricatasc -c iface-stat "$CAPTURE_IFACE" /run/suricata/suricata-command.socket
+docker compose exec sensor suricatasc -c "iface-stat $CAPTURE_IFACE" /run/suricata/suricata-command.socket
 sudo tail -n 2000 logs/eve.json | jq -c 'select(.event_type=="stats") | .stats.capture'
 df -h logs
 ~~~
@@ -327,17 +327,18 @@ PREVIOUS=REPLACE_WITH_BACKUP_TIMESTAMP
 test -f "backup/$PREVIOUS/.env" &&
 test -s "backup/$PREVIOUS/rules/suricata.rules" || exit 1
 docker compose stop sensor
-mkdir -p "backup/failed-$(date -u +%Y%m%dT%H%M%SZ)"
-FAILED=$(ls -dt backup/failed-* | head -n 1)
+FAILED="backup/failed-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$FAILED"
 mv .env docker-compose.yml config rules "$FAILED/"
-cp -a "backup/$PREVIOUS/." ./
+cp -a "backup/$PREVIOUS/.env" "backup/$PREVIOUS/docker-compose.yml" "backup/$PREVIOUS/config" "backup/$PREVIOUS/rules" ./
+unset SURICATA_IMAGE CAPTURE_IFACE
 docker compose config --quiet
 docker compose run --rm --no-deps sensor -T -c /etc/suricata/suricata.yaml --init-errors-fatal -S /rules/suricata.rules -l /var/log/suricata
 docker compose up -d --force-recreate sensor
 docker compose ps
 ~~~
 
-Config test fail ဖြစ်ရင် up မလုပ်ပါနဲ့။ Capture, alerts နှင့် SIEM recovery အောင်မှ rollback complete လို့ record လုပ်ပါ။ Logs ကို မဖျက်ပါနဲ့။ Stop/recreate အတွင်း detection gap ကို change ticket မှာ မှတ်ပါ။
+Config test fail ဖြစ်ရင် up မလုပ်ပါနဲ့။ Rollback command တစ်ခုချင်းစီ အောင်မှ နောက်တစ်ခုဆက်ပါ။ Restore ပြီး shell မှာ အရင် export လုပ်ထားတဲ့ SURICATA_IMAGE/CAPTURE_IFACE ကို unset လုပ်ပြီး .env အသစ်က တန်ဖိုးကို Compose သုံးနေကြောင်း စစ်ပါ။ Capture, alerts နှင့် SIEM recovery အောင်မှ rollback complete လို့ record လုပ်ပါ။ Logs ကို မဖျက်ပါနဲ့။ Stop/recreate အတွင်း detection gap ကို change ticket မှာ မှတ်ပါ။
 
 ## 9. Production handover
 
