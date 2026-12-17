@@ -58,6 +58,7 @@ Cold backup fallback (approved outage): running mounts/named volumes အား�
 stamusctl compose down
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
 sudo tar -C "$PWD" -czf "$HOME/clearndr-backups/config-$STAMP.tar.gz" config
+sudo chmod 600 "$HOME/clearndr-backups/config-$STAMP.tar.gz"
 sudo sha256sum "$HOME/clearndr-backups/config-$STAMP.tar.gz"
 ~~~
 
