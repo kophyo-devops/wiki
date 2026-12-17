@@ -76,6 +76,10 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 
 - [etcd guides](./etcd/guided/)
 
+## HAProxy
+
+- [HAProxy Installation, Configuration & Operations](./ha_proxy/Readme.md)
+
 ---
 
 [Image sources and open-source licenses](./assets/project-icons/IMAGE-SOURCES.md)
