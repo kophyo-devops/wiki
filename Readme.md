@@ -11,6 +11,13 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 - [Ubuntu 26.04 LTS](./docker/ubuntu/26.04.1%20Lts/README.md)
 - [Windows — Docker Desktop & WSL 2](./docker/window/README.md)
 
+## Kubernetes (K8s)
+
+[![Kubernetes — folder](./assets/project-icons/server.svg?raw=true)](./K8s/)
+
+- [Kubernetes Lab on VMware ESXi](./K8s/README.md)
+- [Phase 01 — OS Preparation (Hostname & /etc/hosts)](./K8s/01-os-preparation/README.md)
+
 ## SSL/TLS Certificates
 
 [![SSL/TLS Certificates — folder](./assets/project-icons/lock.svg?raw=true)](./cert-self-sign/)
