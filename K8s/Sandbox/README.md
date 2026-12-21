@@ -6,15 +6,24 @@ VMware ESXi ပေါ်က Ubuntu Server VM သုံးလုံးနဲ့ K
 
 ## လက်ရှိအခြေအနေ
 
-**၂၀၂၆ ဒီဇင်ဘာ ၂၁** အထိ VM သုံးလုံးစလုံးမှာ Ubuntu တင်ပြီး Hostname သတ်မှတ်ပြီးပါပြီ။ အခုဆက်လုပ်ရမယ့်အဆင့်က Chrony နဲ့ အချိန်ညှိပြီး Node တစ်လုံးစီက ဘယ် Server ဆီကနေ အချိန်ယူနေသလဲ စစ်ဖို့ပါ။
+**၂၀၂၆ ဒီဇင်ဘာ ၂၁** — VM သုံးလုံးစလုံးမှာ Ubuntu တင်ပြီး Hostname သတ်မှတ်ထားပါတယ်။ Chrony နဲ့ Ubuntu Public NTP Server တွေဆီက အချိန်ယူနေကြောင်း စစ်ဆေးပြီးပါပြီ။
 
 | Lab အဆင့် | လမ်းညွှန် | အခြေအနေ |
 | --- | --- | --- |
 | 01–02 | [OS Preparation — Hostname နှင့် /etc/hosts](./01-os-preparation/README.md) | Hostname သတ်မှတ်ပြီး။ `/etc/hosts` နဲ့ VM အချင်းချင်း ဆက်သွယ်မှု စစ်ဆေးရလဒ် မမှတ်ရသေးပါ။ |
-| 03 | [Time Synchronization — Chrony](./02-time-synchronization/README.md) | Public NTP နဲ့ Internal NTP နည်းနှစ်မျိုး ရေးထားပါတယ်။ အသုံးပြုတဲ့နည်းနဲ့ Sync ရလဒ်ကို အတည်ပြုရန် ကျန်ပါတယ်။ |
-| 04 | Swap Configuration | Chrony စစ်ပြီးရင် ဆက်လုပ်ရန်။ |
+| 03 | [Time Synchronization — Chrony](./02-time-synchronization/README.md) | **PASS (3/3)** · [Public NTP စစ်ဆေးရလဒ်](./02-time-synchronization/README.md#sandbox-results) |
+| 04 | Swap Configuration | **စစ်ဆေးရန် ကျန်ပါတယ်။** |
 
-**ပြန်စမယ့်နေရာ** — VM သုံးလုံးစလုံးမှာ `chronyc tracking` နဲ့ `chronyc -N sources -v` ကို စစ်ပါ။ [Node အလိုက် စစ်ဆေးရလဒ် မှတ်ရန်](./02-time-synchronization/README.md#results)
+### အဆင့် 04 ကို စတင်ရန်
+
+VM တစ်လုံးစီမှာ အောက်ပါ Command တွေနဲ့ လက်ရှိ Swap အသုံးပြုမှု၊ ဖွင့်ထားတဲ့ Swap File သို့မဟုတ် Partition နဲ့ `/etc/fstab` ထဲက Swap စာကြောင်းတွေကို စစ်ပါ။ ဒီ Command တွေက Settings ကို မပြောင်းပါဘူး။
+
+```bash
+hostnamectl --static
+free -h
+swapon --show
+awk '!/^[[:space:]]*#/ && $3 == "swap" {print}' /etc/fstab
+```
 
 ## Node စာရင်း
 

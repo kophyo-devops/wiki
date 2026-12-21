@@ -1,6 +1,6 @@
 # Kubernetes Sandbox · Phase 02 — Time Synchronization (Chrony)
 
-[← Sandbox မာတိကာ](../README.md) · [Phase 01 — OS Preparation](../01-os-preparation/README.md) · [ရလဒ်မှတ်တမ်း](#results)
+[← Sandbox မာတိကာ](../README.md) · [Phase 01 — OS Preparation](../01-os-preparation/README.md) · [ရလဒ်မှတ်တမ်း](#sandbox-results)
 
 **Lab အဆင့် 03** မှာ VM သုံးလုံးရဲ့ နာရီတွေကို NTP နဲ့ အချိန်ညှိမယ်။ ဥပမာ Worker တစ်လုံးမှာ Error ဖြစ်တဲ့အချိန်နဲ့ Control Plane က အဲဒီ Error ကို မှတ်ထားတဲ့အချိန်ကို Logs နှစ်ဖက်ကနေ တိုက်ကြည့်ဖို့ အချိန်ကိုက်နေဖို့ လိုပါတယ်။
 
@@ -9,7 +9,7 @@
 | [A · Public NTP](#public) | Ubuntu NTS Server တွေဆီက အချိန်ယူမယ်။ | Worker တစ်လုံးစီက Ubuntu NTS Server တွေဆီ တိုက်ရိုက်ချိတ်မယ်။ |
 | [B · Internal NTP](#internal) | Ubuntu NTS Server ဆီက အချိန်ယူပြီး Worker နှစ်လုံးကို ပြန်ပေးမယ်။ | `172.20.10.101` ကနေ အချိန်ယူမယ်။ |
 
-**လက်ရှိအခြေအနေ** — Hostname ပြောင်းပြီးပါပြီ။ အောက်ကနည်းနှစ်မျိုးထဲက ဘယ်နည်းကို သုံးထားသလဲ၊ Node သုံးလုံးစလုံး Sync ဖြစ်ပြီလားဆိုတာကို စစ်ဆေးရလဒ်ရမှ မှတ်ပါမယ်။
+**အဆင့် 03 ပြီးပါပြီ** — Sandbox မှာ [နည်းလမ်း A · Public NTP](#public) ကို သုံးထားပါတယ်။ [VM သုံးလုံးစလုံးရဲ့ စစ်ဆေးရလဒ်](#sandbox-results) ကို အောက်မှာ မှတ်ထားပါတယ်။ နည်းလမ်း B ကို Internal NTP စမ်းသပ်ချင်တဲ့အခါ ကိုးကားဖို့ ထည့်ထားပါတယ်။
 
 ## 1. VM သုံးလုံးစလုံးမှာ အရင်စစ်ပါ
 
@@ -178,15 +178,25 @@ chronyc -n sources -v
 
 `^*` က လက်ရှိ အဓိက Source၊ `^+` က တွဲသုံးနေတဲ့ Source၊ `^-` က လောလောဆယ် မရွေးထားတဲ့ Source ပါ။ `^?` ဆိုရင် အချက်အလက် မလုံလောက်သေးတာ၊ Server ဆီ ဆက်သွယ်မရတာ ဒါမှမဟုတ် Server ကိုယ်တိုင် Sync မဖြစ်သေးတာ ဖြစ်နိုင်ပါတယ်။
 
+<a name="sandbox-results"></a>
+
 ### Sandbox စစ်ဆေးရလဒ်
 
-**ရွေးချယ်ထားတဲ့နည်းလမ်း** — အတည်ပြုရန် ကျန်ပါတယ်။ အောက်ကဇယားမှာ စက်ပေါ်က ရလဒ်ရမှ ဖြည့်ပါ။
+**၂၀၂၆ ဒီဇင်ဘာ ၂၁ · နည်းလမ်း A (Public NTP) · PASS (3/3)**
 
-| Node | စစ်ဆေးချိန် (UTC) | ရွေးထားတဲ့ Source (`^*`) | Leap status | Clock synchronized |
-| --- | --- | --- | --- | --- |
-| `k8s-cp-01` | — | — | — | — |
-| `k8s-w-01` | — | — | — | — |
-| `k8s-w-02` | — | — | — | — |
+`chronyc -N sources -v` မှာ `^*` ပြထားတဲ့ Server နဲ့ `Reach` ကို ဖတ်ပြီး `chronyc tracking` ထဲက Node ရဲ့ `Stratum`၊ `Leap status` နဲ့ `Ref time` တို့ကို တွဲမှတ်ထားပါတယ်။
+
+| Node | ရွေးထားတဲ့ Server (`^*`) | Reach | Node Stratum | Leap status | Ref time (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| `k8s-cp-01` | `2.ntp.ubuntu.com` | `377` | 3 | Normal | 16:07:23 |
+| `k8s-w-01` | `2.ntp.ubuntu.com` | `377` | 3 | Normal | 16:10:30 |
+| `k8s-w-02` | `1.ntp.ubuntu.com` | `377` | 3 | Normal | 16:07:22 |
+
+`Reach 377` ဆိုတာ နောက်ဆုံး ၈ ကြိမ်စလုံးမှာ Server ဆီက မှန်ကန်တဲ့ တုံ့ပြန်ချက်ရခဲ့တာပါ။ `Ref time` က Node တစ်လုံးစီမှာ Chrony က နောက်ဆုံး အချိန်ညှိဖို့ သုံးခဲ့တဲ့ တိုင်းတာချက်ရဲ့ အချိန်ပါ။ ဒီအချိန်တွေ ကွာနေတာက VM နာရီတွေ ဘယ်လောက်ကွာနေတယ်ဆိုတာကို မပြပါဘူး။
+
+**Worker 01 ပြန်စစ်ချက်** — `grep: tracking: No such file or directory` ပေါ်ခဲ့လို့ `chronyc tracking` နဲ့ `timedatectl` ကို တစ်ကြောင်းစီ ပြန်စစ်ခဲ့ပါတယ်။ `Leap status: Normal`၊ `System clock synchronized: yes` နဲ့ `NTP service: active` ကို တွေ့ရပါတယ်။
+
+Node သုံးလုံးစလုံးအတွက် Chrony ရဲ့ အချိန်ညှိမှုကို အတည်ပြုထားပါတယ်။ `timedatectl` ရလဒ်ကို Worker 01 မှာပဲ မှတ်တမ်းရထားပါတယ်။ NTS ချိတ်ဆက်မှုအတွက် `authdata` ရလဒ် မရသေးပါဘူး။
 
 <a name="troubleshooting"></a>
 
