@@ -17,6 +17,7 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 
 - [Kubernetes environments](./K8s/README.md) · [Sandbox](./K8s/Sandbox/README.md) · [UAT](./K8s/UAT/README.md) · [Pro](./K8s/Pro/README.md)
 - [Sandbox · Phase 01 — OS Preparation (Hostname & /etc/hosts)](./K8s/Sandbox/01-os-preparation/README.md)
+- [Sandbox · Phase 02 — Time Synchronization (Chrony, Public & Internal NTP)](./K8s/Sandbox/02-time-synchronization/README.md)
 
 ## SSL/TLS Certificates
 

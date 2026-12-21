@@ -4,11 +4,17 @@
 
 VMware ESXi ပေါ်က Ubuntu Server VM သုံးလုံးနဲ့ Kubernetes Cluster တည်ဆောက်ဖို့ ပြင်ဆင်ပုံကို အဆင့်လိုက် မှတ်ထားပါတယ်။ Control Plane တစ်လုံးနဲ့ Worker နှစ်လုံး သုံးပါမယ်။
 
-## မာတိကာ
+## လက်ရှိအခြေအနေ
 
-| အဆင့် | လမ်းညွှန် | စစ်ဆေးရမယ့်အချက် |
+**၂၀၂၆ ဒီဇင်ဘာ ၂၁** အထိ VM သုံးလုံးစလုံးမှာ Ubuntu တင်ပြီး Hostname သတ်မှတ်ပြီးပါပြီ။ အခုဆက်လုပ်ရမယ့်အဆင့်က Chrony နဲ့ အချိန်ညှိပြီး Node တစ်လုံးစီက ဘယ် Server ဆီကနေ အချိန်ယူနေသလဲ စစ်ဖို့ပါ။
+
+| Lab အဆင့် | လမ်းညွှန် | အခြေအနေ |
 | --- | --- | --- |
-| 01 | [OS Preparation — Hostname နှင့် /etc/hosts](./01-os-preparation/README.md) | VM တစ်လုံးစီမှာ ကိုယ်ပိုင် Hostname ရှိပြီး Node နာမည် သုံးခုလုံးကို သက်ဆိုင်ရာ IPv4 လိပ်စာနဲ့ တွဲရှာနိုင်ရမယ်။ |
+| 01–02 | [OS Preparation — Hostname နှင့် /etc/hosts](./01-os-preparation/README.md) | Hostname သတ်မှတ်ပြီး။ `/etc/hosts` နဲ့ VM အချင်းချင်း ဆက်သွယ်မှု စစ်ဆေးရလဒ် မမှတ်ရသေးပါ။ |
+| 03 | [Time Synchronization — Chrony](./02-time-synchronization/README.md) | Public NTP နဲ့ Internal NTP နည်းနှစ်မျိုး ရေးထားပါတယ်။ အသုံးပြုတဲ့နည်းနဲ့ Sync ရလဒ်ကို အတည်ပြုရန် ကျန်ပါတယ်။ |
+| 04 | Swap Configuration | Chrony စစ်ပြီးရင် ဆက်လုပ်ရန်။ |
+
+**ပြန်စမယ့်နေရာ** — VM သုံးလုံးစလုံးမှာ `chronyc tracking` နဲ့ `chronyc -N sources -v` ကို စစ်ပါ။ [Node အလိုက် စစ်ဆေးရလဒ် မှတ်ရန်](./02-time-synchronization/README.md#results)
 
 ## Node စာရင်း
 
