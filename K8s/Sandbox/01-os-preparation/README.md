@@ -1,6 +1,6 @@
-# Phase 01 — Kubernetes OS Preparation (Hostname နှင့် /etc/hosts)
+# Kubernetes Sandbox · Phase 01 — OS Preparation (Hostname နှင့် /etc/hosts)
 
-[← Kubernetes Lab မာတိကာ](../README.md)
+[← Sandbox မာတိကာ](../README.md) · [Kubernetes မာတိကာ](../../README.md)
 
 Ubuntu Server အသစ်တင်ထားတဲ့ VM သုံးလုံးမှာ **Hostname သတ်မှတ်ပြီး `/etc/hosts` ပြင်ဆင်မယ်။** ဒီ Lab မှာ VM သုံးလုံးရဲ့ IP Address တွေကို မူလအတိုင်း သုံးပါမယ်။
 

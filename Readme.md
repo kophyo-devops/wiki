@@ -15,8 +15,8 @@ Service များ installation ပြုလုပ်ရာတွင် လိ
 
 [![Kubernetes — folder](./assets/project-icons/server.svg?raw=true)](./K8s/)
 
-- [Kubernetes Lab on VMware ESXi](./K8s/README.md)
-- [Phase 01 — OS Preparation (Hostname & /etc/hosts)](./K8s/01-os-preparation/README.md)
+- [Kubernetes environments](./K8s/README.md) · [Sandbox](./K8s/Sandbox/README.md) · [UAT](./K8s/UAT/README.md) · [Pro](./K8s/Pro/README.md)
+- [Sandbox · Phase 01 — OS Preparation (Hostname & /etc/hosts)](./K8s/Sandbox/01-os-preparation/README.md)
 
 ## SSL/TLS Certificates
 
