@@ -1,0 +1,44 @@
+pipeline {
+    agent { label 'trusted-docker-lab' }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 30, unit: 'MINUTES')
+        skipDefaultCheckout(true)
+    }
+    environment {
+        REGISTRY = 'localhost:15000'
+        LAB_PORT = '18089'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                script {
+                    env.RELEASE = sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
+                    env.COMPOSE_PROJECT_NAME = "dlearnci${env.BUILD_NUMBER}"
+                    env.API_IMAGE = "${env.REGISTRY}/lab/api:${env.RELEASE}"
+                    env.WEB_IMAGE = "${env.REGISTRY}/lab/web:${env.RELEASE}"
+                }
+            }
+        }
+        stage('Build and test') {
+            steps {
+                dir('docker/learning/project') {
+                    sh 'bash ci.sh'
+                }
+            }
+        }
+        stage('Publish approved branch') {
+            when { branch 'main' }
+            steps {
+                dir('docker/learning/project') {
+                    withCredentials([usernamePassword(credentialsId: 'lab-registry',
+                        usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
+                        sh 'bash publish.sh'
+                    }
+                    archiveArtifacts artifacts: 'release.env', fingerprint: true
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+groups:
+  - name: helpdesk
+    rules:
+      - alert: HelpdeskNoAPI
+        expr: (sum(up{job="helpdesk"}) == 0) or absent(up{job="helpdesk"})
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: No API scrape target is reachable
+      - alert: HelpdeskAPIError
+        expr: sum(increase(helpdesk_errors_total{job="helpdesk"}[2m])) > 0
+        for: 20s
+        labels: {severity: warning}
+        annotations:
+          summary: Helpdesk API returned a dependency error

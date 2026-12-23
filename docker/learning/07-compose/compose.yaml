@@ -1,0 +1,17 @@
+name: dlearn07
+services:
+  app:
+    build: ../06-dockerfile/app
+    networks: [inside]
+  proxy:
+    image: nginx:alpine
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LAB_PORT:-18087}:80"
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [inside]
+networks:
+  inside: {}
